@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ARCHI-PLAN 2028" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#214E3A" />
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' fill='%23214E3A'/%3E%3Crect x='8' y='8' width='112' height='112' fill='none' stroke='%23F5F1E8' stroke-width='4'/%3E%3Ctext x='64' y='74' text-anchor='middle' font-family='sans-serif' font-size='56' font-weight='800' fill='%23F5F1E8'%3EA%3C/text%3E%3Ctext x='64' y='104' text-anchor='middle' font-family='monospace' font-size='20' font-weight='700' fill='%23EAE3D5'%3E2028%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' fill='%23214E3A'/%3E%3Crect x='8' y='8' width='112' height='112' fill='none' stroke='%23F5F1E8' stroke-width='4'/%3E%3Ctext x='64' y='74' text-anchor='middle' font-family='sans-serif' font-size='56' font-weight='800' fill='%23F5F1E8'%3EA%3C/text%3E%3Ctext x='64' y='104' text-anchor='middle' font-family='monospace' font-size='20' font-weight='700' fill='%23EAE3D5'%3E2028%3C/text%3E%3C/svg%3E" />
+  <title>ARCHI-PLAN 2028 | KAAB 건축학과 입시 · 생활 패턴화</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #F5F1E8;
+      --surface: #FBF9F4;
+      --sub: #EAE3D5;
+      --border: #D4CBB8;
+      --border-strong: #B8AE99;
+      --text: #1B2420;
+      --muted: #5C584F;
+      --primary: #214E3A;
+      --primary-hover: #183B2B;
+      --secondary: #2E684E;
+      --primary-tint: #DCE8E1;
+      --ochre: #8C6D3F;
+      --danger: #9B3B2E;
+      --danger-tint: #F4DFDC;
+      --grid-line: rgba(33, 78, 58, 0.055);
+      --shadow: 4px 4px 0 rgba(33, 78, 58, 0.14);
+    }
+    body.dark {
+      --bg: #131C18;
+      --surface: #1B2722;
+      --sub: #22312B;
+      --border: #2A3D34;
+      --border-strong: #3E574B;
+      --text: #E9E4D8;
+      --muted: #9BA8A1;
+      --primary: #4E9F7B;
+      --primary-hover: #3D8565;
+      --secondary: #68B894;
+      --primary-tint: #1E382D;
+      --ochre: #C5A368;
+      --danger: #D16050;
+      --danger-tint: #3D211D;
+      --grid-line: rgba(78, 159, 123, 0.07);
+      --shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+    }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh;
+      background-color: var(--bg); color: var(--text);
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      font-size: 14px; line-height: 1.5;
+      overflow-x: hidden;
+    }
+    body { padding-bottom: 72px; }
+    @media (min-width: 768px) { body { padding-bottom: 32px; } }
+    .font-display { font-family: 'Space Grotesk', 'Pretendard Variable', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 12px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 0; box-shadow: var(--shadow); padding: 14px;
+    }
+    .sub-box {
+      background: var(--sub); border: 1px solid var(--border);
+      border-radius: 0; padding: 10px 12px;
+    }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
+    @media (min-width: 860px) {
+      .grid-2 { grid-template-columns: 5fr 7fr; }
+      .grid-2.eq { grid-template-columns: 1fr 1fr; }
+    }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--primary); border-radius: 0;
+      box-shadow: var(--shadow); padding: 10px 12px;
+    }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-size: 20px; font-weight: 800; color: var(--text); margin-top: 2px; line-height: 1.2; }
+    .kpi-sub { font-size: 11px; color: var(--primary); font-weight: 700; margin-top: 2px; }
+
+    .muted { color: var(--muted); font-size: 12px; }
+    .green { color: var(--primary); }
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 6px;
+      font-size: 10px; font-weight: 800; border: 1px solid var(--border-strong);
+      background: var(--sub); color: var(--text); border-radius: 0;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 12px; font-family: inherit; font-size: 12px; font-weight: 700;
+      border-radius: 0; border: 1px solid var(--border-strong);
+      background: var(--sub); color: var(--text); cursor: pointer;
+      user-select: none; -webkit-user-select: none;
+    }
+    .btn:active { transform: translate(1px, 1px); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #FBF9F4; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #FBF9F4; }
+    .btn-sm { padding: 5px 9px; font-size: 11px; }
+    .input, textarea.input {
+      width: 100%; padding: 8px 10px; font-family: inherit; font-size: 13px;
+      color: var(--text); background: var(--surface);
+      border: 1px solid var(--border-strong); border-radius: 0;
+    }
+    .input:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+
+    /* Header & Nav */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .head-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--primary); color: #FBF9F4; border-radius: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 19px; box-shadow: 2px 2px 0 rgba(33, 78, 58, 0.25);
+    }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dday {
+      padding: 4px 8px; background: var(--sub); border: 1px solid var(--border);
+      border-left: 3px solid var(--primary); border-radius: 0; text-align: right;
+    }
+    .dday small { display: block; font-size: 9px; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .dday strong { font-size: 13px; }
+    .top-nav { display: none; gap: 6px; padding: 7px 0; border-top: 1px solid var(--border); }
+    @media (min-width: 768px) { .top-nav { display: flex; } }
+    .nav-btn {
+      padding: 6px 14px; font-family: inherit; font-size: 12px; font-weight: 700;
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      border-radius: 0; cursor: pointer;
+    }
+    .nav-btn.active { background: var(--primary); color: #FBF9F4; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: var(--surface); border-top: 1px solid var(--border);
+    }
+    @media (min-width: 768px) { .bottom-nav { display: none; } }
+    .bnav-btn {
+      padding: 13px 4px; font-family: inherit; font-size: 12px; font-weight: 800;
+      background: transparent; color: var(--muted); border: none;
+      border-right: 1px solid var(--border); cursor: pointer;
+    }
+    .bnav-btn:last-child { border-right: none; }
+    .bnav-btn.active { background: var(--primary); color: #FBF9F4; }
+    main { padding-top: 12px; }
+
+    /* Habit Matrix */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border: 1px solid var(--border); padding: 6px; }
+    thead th { background: var(--sub); font-weight: 800; }
+    .sticky-col { position: sticky; left: 0; z-index: 4; background: var(--sub); min-width: 155px; text-align: left; }
+    td.habit-name-cell {
+      position: sticky; left: 0; z-index: 3; background: var(--surface);
+      min-width: 155px; font-weight: 600; cursor: grab;
+      touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    .chk-btn {
+      width: 24px; height: 24px; border: 1px solid var(--border-strong);
+      border-radius: 0; background: var(--surface); color: transparent;
+      font-weight: 800; font-size: 11px; cursor: pointer; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .chk-btn.on { background: var(--primary); border-color: var(--primary); color: #FBF9F4; }
+    .drag-banner {
+      padding: 8px 12px; font-size: 12px; font-weight: 800;
+      border: 2px solid var(--primary); background: var(--primary-tint); color: var(--text);
+    }
+    .drag-banner.del { border-color: var(--danger); background: var(--danger-tint); }
+    tr.row-del td { background: var(--danger-tint) !important; }
+    tr.row-drag td { background: var(--primary-tint) !important; border-top: 2px solid var(--primary) !important; border-bottom: 2px solid var(--primary) !important; }
+
+    /* Wellness & Charts */
+    .score-btn {
+      width: 28px; height: 28px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text); font-weight: 800; font-size: 12px;
+      cursor: pointer; border-radius: 0; padding: 0;
+    }
+    .score-btn.active { background: var(--primary); border-color: var(--primary); color: #FBF9F4; }
+    .score-btn.active-ochre { background: var(--ochre); border-color: var(--ochre); color: #FBF9F4; }
+    .svg-chart { width: 100%; height: auto; display: block; }
+
+    /* Stopwatch & Timetable */
+    .subj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .subj-btn {
+      padding: 8px 4px; font-family: inherit; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border-strong); border-radius: 0;
+      background: var(--sub); color: var(--text); cursor: pointer;
+    }
+    .subj-btn.active { color: #FBF9F4; border-color: transparent; }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .mode-btn {
+      padding: 7px 6px; font-family: inherit; font-size: 11px; font-weight: 800;
+      border: 1px solid var(--border-strong); border-radius: 0;
+      background: var(--sub); color: var(--muted); cursor: pointer;
+    }
+    .mode-btn.active { background: var(--primary); border-color: var(--primary); color: #FBF9F4; }
+    .mode-btn.active-guard { background: var(--danger); border-color: var(--danger); color: #FBF9F4; }
+    .guard-bar {
+      padding: 7px 10px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border-strong); border-left: 3px solid var(--primary);
+      background: var(--primary-tint); color: var(--text);
+    }
+    .guard-bar.warn { border-color: var(--danger); border-left-width: 4px; background: var(--danger-tint); color: var(--text); }
+    .sw-box { text-align: center; padding: 18px 10px; }
+    .sw-digits { font-size: 42px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+    .tt-cell { height: 18px; min-width: 20px; padding: 0 !important; }
+
+    /* Floating & Fullscreen Timer Overlays */
+    .float-timer {
+      position: fixed; right: 12px; bottom: 78px; z-index: 60;
+      width: 220px; background: var(--surface); border: 2px solid var(--primary);
+      box-shadow: var(--shadow); padding: 10px;
+    }
+    @media (min-width: 768px) { .float-timer { bottom: 20px; } }
+    .fs-overlay {
+      position: fixed; inset: 0; z-index: 80;
+      background: var(--bg); color: var(--text);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; gap: 18px; text-align: center;
+    }
+    .fs-digits { font-size: clamp(48px, 14vw, 112px); font-weight: 800; line-height: 1; }
+
+    /* Diary & Assistant */
+    .cond-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .cond-btn {
+      padding: 7px 2px; font-family: inherit; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border-strong); border-radius: 0;
+      background: var(--sub); color: var(--text); cursor: pointer;
+    }
+    .cond-btn.active { background: var(--primary); border-color: var(--primary); color: #FBF9F4; }
+    .chat-box {
+      max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      padding: 10px; background: var(--sub); border: 1px solid var(--border);
+    }
+    .chat-msg {
+      padding: 9px 11px; font-size: 12px; line-height: 1.6; white-space: pre-wrap;
+      border: 1px solid var(--border); max-width: 92%;
+    }
+    .chat-msg.bot { background: var(--surface); border-left: 3px solid var(--primary); align-self: flex-start; }
+    .chat-msg.user { background: var(--primary); color: #FBF9F4; border-color: var(--primary); align-self: flex-end; }
+
+    /* Modal & Toast */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(19, 28, 24, 0.6);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      width: 100%; max-width: 420px; background: var(--surface);
+      border: 2px solid var(--primary); border-radius: 0;
+      box-shadow: 6px 6px 0 rgba(19, 28, 24, 0.35);
+    }
+    .modal-bar { height: 4px; background: var(--primary); }
+    .modal-inner { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    #toast {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+      z-index: 100; padding: 9px 14px; background: var(--primary); color: #FBF9F4;
+      border-radius: 0; font-size: 12px; font-weight: 700; max-width: 90vw;
+      box-shadow: var(--shadow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    @media (min-width: 768px) { #toast { bottom: 20px; } }
+  </style>
+</head>
+<body>
+  <div id="toast" class="hidden"></div>
+
+  <!-- Floating Mini Timer -->
+  <div id="float-timer" class="float-timer hidden">
+    <div class="between" style="margin-bottom:4px;">
+      <span id="ft-subj" class="mono green" style="font-size:11px;font-weight:800;">수학</span>
+      <button id="btn-ft-close" type="button" class="btn btn-sm" style="padding:2px 6px;">닫기</button>
+    </div>
+    <div id="ft-time" class="mono" style="font-size:24px;font-weight:800;text-align:center;margin:4px 0;">00:00:00</div>
+    <div class="row" style="gap:4px;">
+      <button id="btn-ft-pause" type="button" class="btn btn-sm" style="flex:1;">일시정지</button>
+      <button id="btn-ft-stop" type="button" class="btn btn-sm btn-primary" style="flex:1;">기록</button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Focus Timer -->
+  <div id="fs-overlay" class="fs-overlay hidden">
+    <div id="fs-subj" class="badge mono" style="font-size:13px;padding:4px 12px;">수학</div>
+    <div id="fs-time" class="fs-digits mono">00:00:00</div>
+    <div id="fs-status" class="muted" style="font-size:13px;">집중 측정 중</div>
+    <div class="row" style="gap:10px;margin-top:8px;">
+      <button id="btn-fs-pause" type="button" class="btn" style="padding:10px 20px;">일시정지</button>
+      <button id="btn-fs-stop" type="button" class="btn btn-primary" style="padding:10px 20px;">공부 멈춤 · 시간표 기록</button>
+      <button id="btn-fs-exit" type="button" class="btn" style="padding:10px 20px;">닫기</button>
+    </div>
+  </div>
+
+  <!-- Reusable Architectural Modal -->
+  <div id="app-modal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div class="modal-bar"></div>
+      <div class="modal-inner">
+        <div class="between">
+          <span id="modal-kicker" class="mono green" style="font-size:11px;font-weight:800;">INFO</span>
+          <span id="modal-meta" class="mono muted" style="font-size:11px;"></span>
+        </div>
+        <h3 id="modal-title" style="margin:0;font-size:15px;font-weight:800;"></h3>
+        <p id="modal-desc" style="margin:0;font-size:13px;line-height:1.65;white-space:pre-wrap;"></p>
+        <input id="modal-input" type="text" class="input hidden" />
+        <textarea id="modal-textarea" rows="5" class="input mono hidden" style="font-size:11px;"></textarea>
+        <div id="modal-extra" class="row hidden"></div>
+        <div class="row" style="justify-content:flex-end;margin-top:4px;">
+          <button id="modal-cancel" type="button" class="btn">취소</button>
+          <button id="modal-ok" type="button" class="btn btn-primary">확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="wrap">
+      <div class="head-top">
+        <div class="brand">
+          <div class="logo font-display">A</div>
+          <div style="min-width:0;">
+            <div class="row" style="gap:6px;">
+              <h1 class="font-display">ARCHI-PLAN 2028</h1>
+              <span id="device-badge" class="badge">모바일</span>
+            </div>
+            <p>연세대 · 고려대 · 강원대 목표 생활 패턴화</p>
+          </div>
+        </div>
+        <div class="row" style="gap:6px;">
+          <div class="dday">
+            <small>2028 수능</small>
+            <strong id="dday-val" class="mono">D-000</strong>
+          </div>
+          <button id="btn-quote" type="button" class="btn btn-sm">명언</button>
+          <button id="btn-theme" type="button" class="btn btn-sm">테마</button>
+        </div>
+      </div>
+      <nav class="top-nav" aria-label="주 메뉴">
+        <button type="button" class="nav-btn active" data-tab="habits">규율</button>
+        <button type="button" class="nav-btn" data-tab="study">시간표</button>
+        <button type="button" class="nav-btn" data-tab="diary">일기</button>
+        <button type="button" class="nav-btn" data-tab="guide">입시</button>
+        <button type="button" class="nav-btn" data-tab="assistant">비서</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Top KPI Summary Row -->
+    <section class="kpi-grid" aria-label="핵심 지표">
+      <div class="kpi-card">
+        <div class="kpi-label">오늘 규율 달성률</div>
+        <div id="kpi-today-pct" class="kpi-val mono">0%</div>
+        <div id="kpi-today-cnt" class="kpi-sub mono">0 / 7 완료</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">월간 평균 달성률</div>
+        <div id="kpi-month-pct" class="kpi-val mono">0%</div>
+        <div id="kpi-month-label" class="kpi-sub mono">선택 월 기준</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">누적 총 공부 시간</div>
+        <div id="kpi-study-total" class="kpi-val mono">0시간 0분</div>
+        <div id="kpi-study-today" class="kpi-sub mono">오늘 0분</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Perfect Days</div>
+        <div id="kpi-perfect-days" class="kpi-val mono">0일</div>
+        <div id="kpi-streak-sub" class="kpi-sub mono">현재 연속 0일</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: 규율 -->
+    <section id="tab-habits" class="tab-panel stack">
+      <div class="card stack">
+        <div class="between">
+          <div class="row" style="gap:4px;">
+            <button id="btn-prev-month" type="button" class="btn btn-sm">이전 달</button>
+            <strong id="habit-month-label" class="mono" style="padding:0 8px;font-size:13px;">2026년 12월</strong>
+            <button id="btn-next-month" type="button" class="btn btn-sm">다음 달</button>
+          </div>
+          <div id="week-bar" class="row" style="gap:4px;">
+            <button type="button" class="btn btn-sm btn-primary week-btn" data-week="all">전체</button>
+            <button type="button" class="btn btn-sm week-btn" data-week="1">Week 1</button>
+            <button type="button" class="btn btn-sm week-btn" data-week="2">Week 2</button>
+            <button type="button" class="btn btn-sm week-btn" data-week="3">Week 3</button>
+            <button type="button" class="btn btn-sm week-btn" data-week="4">Week 4</button>
+            <button type="button" class="btn btn-sm week-btn" data-week="5">Week 5</button>
+          </div>
+        </div>
+        <div class="muted">짧게 클릭: 수정 · 꾹 눌렀다 바로 떼기: 삭제 · 계속 누른 채 드래그: 위치 이동</div>
+        <div id="habit-drag-banner" class="drag-banner hidden"></div>
+        <div class="table-wrap">
+          <table>
+            <thead id="habit-thead"></thead>
+            <tbody id="habit-tbody"></tbody>
+          </table>
+        </div>
+        <form id="form-habit" class="row">
+          <input id="input-habit" type="text" class="input" style="flex:1;min-width:190px;" placeholder="My Habits에 새 규율 추가 (예: 오전 6시 30분 기상, 수학 기출 2시간)" required />
+          <button type="submit" class="btn btn-primary">규율 추가</button>
+        </form>
+      </div>
+
+      <!-- Pure SVG Analytics & Charts -->
+      <div class="grid-2 eq">
+        <div class="card stack">
+          <div class="between">
+            <h2 style="margin:0;font-size:14px;font-weight:800;">일별 달성률 막대 그래프</h2>
+            <span class="mono muted">50% / 100% 기준선</span>
+          </div>
+          <div id="chart-daily-wrap"></div>
+        </div>
+        <div class="card stack">
+          <div class="between">
+            <h2 style="margin:0;font-size:14px;font-weight:800;">주차별 평균 달성률</h2>
+            <span class="mono muted">Week 1 ~ Week 5</span>
+          </div>
+          <div id="chart-weekly-wrap"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card stack">
+          <h2 style="margin:0;font-size:14px;font-weight:800;">Perfect Days &amp; 연속 달성 스트릭</h2>
+          <div class="grid-3">
+            <div class="sub-box">
+              <div class="muted">이달 Perfect Days</div>
+              <div id="stat-perfect" class="mono green" style="font-size:22px;font-weight:800;margin-top:4px;">0일</div>
+            </div>
+            <div class="sub-box">
+              <div class="muted">현재 연속 달성</div>
+              <div id="stat-cur-streak" class="mono" style="font-size:22px;font-weight:800;margin-top:4px;">0일</div>
+            </div>
+            <div class="sub-box">
+              <div class="muted">최고 연속 달성</div>
+              <div id="stat-best-streak" class="mono" style="font-size:22px;font-weight:800;margin-top:4px;">0일</div>
+            </div>
+          </div>
+          <div class="muted">하루의 모든 규율을 100% 완료한 날이 Perfect Day로 집계됩니다.</div>
+        </div>
+
+        <div class="card stack">
+          <div class="between">
+            <h2 style="margin:0;font-size:14px;font-weight:800;">Overall Wellness 이중 꺾은선 그래프</h2>
+            <div class="row" style="gap:10px;font-size:11px;font-weight:700;">
+              <span class="green">실선: 집중도</span>
+              <span style="color:var(--ochre);">점선: 컨디션</span>
+            </div>
+          </div>
+          <div class="sub-box between" style="gap:10px;">
+            <div class="row" style="gap:6px;">
+              <span style="font-size:12px;font-weight:700;">오늘 컨디션</span>
+              <div id="wellness-cond-btns" class="row" style="gap:4px;">
+                <button type="button" class="score-btn" data-wtype="cond" data-val="1">1</button>
+                <button type="button" class="score-btn" data-wtype="cond" data-val="2">2</button>
+                <button type="button" class="score-btn" data-wtype="cond" data-val="3">3</button>
+                <button type="button" class="score-btn" data-wtype="cond" data-val="4">4</button>
+                <button type="button" class="score-btn" data-wtype="cond" data-val="5">5</button>
+              </div>
+            </div>
+            <div class="row" style="gap:6px;">
+              <span style="font-size:12px;font-weight:700;">오늘 집중도</span>
+              <div id="wellness-focus-btns" class="row" style="gap:4px;">
+                <button type="button" class="score-btn" data-wtype="focus" data-val="1">1</button>
+                <button type="button" class="score-btn" data-wtype="focus" data-val="2">2</button>
+                <button type="button" class="score-btn" data-wtype="focus" data-val="3">3</button>
+                <button type="button" class="score-btn" data-wtype="focus" data-val="4">4</button>
+                <button type="button" class="score-btn" data-wtype="focus" data-val="5">5</button>
+              </div>
+            </div>
+          </div>
+          <div id="chart-wellness-wrap"></div>
+        </div>
+      </div>
+
+      <!-- Backup & Restore Bar -->
+      <div class="card between">
+        <div>
+          <strong style="font-size:13px;">데이터 영구 백업 · 복원</strong>
+          <div class="muted">localStorage 및 IndexedDB 이중 자동 저장 중</div>
+        </div>
+        <div class="row">
+          <button id="btn-backup" type="button" class="btn btn-sm">백업 복사</button>
+          <button id="btn-restore" type="button" class="btn btn-sm btn-primary">복원 붙여넣기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 시간표 -->
+    <section id="tab-study" class="tab-panel hidden">
+      <div class="grid-2">
+        <div class="card stack">
+          <div>
+            <h2 style="margin:0;font-size:15px;font-weight:800;">실제 시각 기반 공부 스톱워치</h2>
+            <p class="muted" style="margin:2px 0 0;">목적에 따라 인강 허용 모드 또는 딴짓 방지 집중 모드를 선택하세요.</p>
+          </div>
+          <!-- 2-Mode Timer Guard Switch -->
+          <div id="sw-mode-switch" class="mode-grid">
+            <button type="button" class="mode-btn active" data-guard="0">인강·화면끄기 허용</button>
+            <button type="button" class="mode-btn" data-guard="1">딴짓 방지 집중 모드</button>
+          </div>
+          <div id="sw-guard-bar" class="guard-bar hidden">딴짓 방지 ON · 이탈 0/2회 (1회 경고 · 2회 자동 정지)</div>
+          <div id="sw-notif-row" class="sub-box between hidden" style="padding:7px 10px;">
+            <span id="sw-notif-status" class="muted" style="font-size:11px;font-weight:700;">이탈 시 무음 상단 알림 대기 중</span>
+            <button id="btn-notif-perm" type="button" class="btn btn-sm btn-primary">이탈 알림 허용</button>
+          </div>
+
+          <div id="sw-subjects" class="subj-grid">
+            <button type="button" class="subj-btn active" data-subj="수학">수학</button>
+            <button type="button" class="subj-btn" data-subj="국어">국어</button>
+            <button type="button" class="subj-btn" data-subj="영어">영어</button>
+            <button type="button" class="subj-btn" data-subj="통합과학">통합과학</button>
+            <button type="button" class="subj-btn" data-subj="통합사회">통합사회</button>
+            <button type="button" class="subj-btn" data-subj="취미">취미</button>
+          </div>
+          <input id="sw-memo" type="text" class="input" placeholder="공부 내용 메모 (선택)" />
+          <div class="sub-box sw-box">
+            <div id="sw-time" class="sw-digits mono">00:00:00</div>
+            <div id="sw-status" class="muted" style="margin-top:6px;">대기 중</div>
+          </div>
+          <div class="row">
+            <button id="btn-sw-start" type="button" class="btn btn-primary" style="flex:1;padding:10px;">공부 시작</button>
+            <button id="btn-sw-pause" type="button" class="btn hidden" style="padding:10px;">일시정지</button>
+            <button id="btn-sw-stop" type="button" class="btn btn-primary hidden" style="flex:1;padding:10px;">공부 멈춤 · 시간표 기록</button>
+            <button id="btn-sw-reset" type="button" class="btn hidden" style="padding:10px;">초기화</button>
+          </div>
+          <div class="row">
+            <button id="btn-sw-float" type="button" class="btn btn-sm" style="flex:1;">띄우기</button>
+            <button id="btn-sw-fs" type="button" class="btn btn-sm" style="flex:1;">전체화면</button>
+          </div>
+        </div>
+
+        <div class="card stack">
+          <div class="between">
+            <h2 style="margin:0;font-size:15px;font-weight:800;">그날의 공부 시간표</h2>
+            <div class="row" style="gap:4px;">
+              <button id="btn-prev-day" type="button" class="btn btn-sm">이전 날</button>
+              <input id="study-date" type="date" class="input mono" style="width:auto;padding:4px 7px;font-weight:700;font-size:12px;" />
+              <button id="btn-next-day" type="button" class="btn btn-sm">다음 날</button>
+              <button id="btn-today-day" type="button" class="btn btn-sm btn-primary">오늘</button>
+            </div>
+          </div>
+          <div class="sub-box stack" style="gap:6px;">
+            <div class="between">
+              <span style="font-size:12px;font-weight:700;">선택한 날 총 공부 시간</span>
+              <strong id="study-total" class="mono green" style="font-size:15px;">0분</strong>
+            </div>
+            <div id="study-subj-badges" class="row" style="gap:5px;font-size:11px;"></div>
+          </div>
+          <div>
+            <div id="study-grid-title" class="muted" style="font-weight:700;margin-bottom:5px;">10분 단위 타임테이블 (06시 ~ 23시)</div>
+            <div class="table-wrap" style="max-height:320px;overflow-y:auto;">
+              <table>
+                <thead style="position:sticky;top:0;z-index:2;">
+                  <tr style="text-align:center;">
+                    <th style="width:46px;">시각</th><th>00</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th><th style="text-align:left;">과목</th>
+                  </tr>
+                </thead>
+                <tbody id="study-grid-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr style="text-align:center;">
+                  <th style="width:66px;">과목</th><th style="width:94px;">시간대</th><th style="width:72px;">시간</th><th style="text-align:left;">메모</th><th style="width:52px;">관리</th>
+                </tr>
+              </thead>
+              <tbody id="study-log-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 일기 -->
+    <section id="tab-diary" class="tab-panel hidden">
+      <div class="grid-2 eq">
+        <div class="card stack">
+          <div class="sub-box" style="border-left:4px solid var(--primary);">
+            <div class="mono green" style="font-size:10px;font-weight:800;">ACTIVE RECALL JOURNAL</div>
+            <div style="font-size:15px;font-weight:800;margin-top:2px;">오늘 공부한 것 중 기억나는 것 말하기</div>
+            <p class="muted" style="margin:4px 0 0;">책을 덮고 오늘 배운 핵심 개념, 헷갈린 문제, 내일 다시 확인할 내용을 말로 꺼내보세요. 스스로 설명할 때 장기 기억으로 정리됩니다.</p>
+          </div>
+          <div>
+            <div class="muted" style="font-weight:700;margin-bottom:5px;">오늘 컨디션 (Overall Wellness 연동)</div>
+            <div id="diary-conds" class="cond-grid">
+              <button type="button" class="cond-btn" data-cond="최상">최상</button>
+              <button type="button" class="cond-btn active" data-cond="좋음">좋음</button>
+              <button type="button" class="cond-btn" data-cond="보통">보통</button>
+              <button type="button" class="cond-btn" data-cond="피곤">피곤</button>
+              <button type="button" class="cond-btn" data-cond="지침">지침</button>
+            </div>
+          </div>
+          <div class="stack" style="gap:6px;">
+            <button id="btn-voice" type="button" class="btn btn-primary" style="width:100%;padding:11px;">말로 일기 시작</button>
+            <div id="voice-status" class="sub-box hidden" style="background:var(--primary-tint);font-size:12px;font-weight:700;">음성 인식 중 · 짧은 침묵에도 자동으로 이어 듣습니다</div>
+            <div id="voice-unsupported" class="sub-box hidden muted">현재 브라우저에서는 음성 인식을 지원하지 않습니다. 아래 입력창에 직접 작성해 주세요.</div>
+            <label class="row" style="font-size:12px;cursor:pointer;">
+              <input id="chk-autosave" type="checkbox" checked />
+              <span>멈추면 자동으로 바로 저장</span>
+            </label>
+          </div>
+          <div>
+            <div class="between" style="margin-bottom:4px;">
+              <span class="muted" style="font-weight:700;">일기 내용</span>
+              <span id="diary-edit-info" class="green" style="font-size:11px;font-weight:700;"></span>
+            </div>
+            <textarea id="diary-text" rows="6" class="input" placeholder="오늘 공부한 것 중 기억나는 내용을 말하거나 직접 입력하세요..."></textarea>
+          </div>
+          <div class="row">
+            <button id="btn-diary-save" type="button" class="btn btn-primary" style="flex:1;padding:9px;">일기 저장</button>
+            <button id="btn-diary-new" type="button" class="btn" style="padding:9px 14px;">새로 쓰기</button>
+          </div>
+        </div>
+
+        <div class="card stack">
+          <div class="between">
+            <h2 style="margin:0;font-size:15px;font-weight:800;">일기 보관함</h2>
+            <span id="diary-count" class="mono green" style="font-size:12px;font-weight:800;">0편</span>
+          </div>
+          <input id="diary-search" type="text" class="input" placeholder="일기 내용 검색" />
+          <div class="muted">짧게 탭: 불러와 수정 · 0.3초 길게 누르기 또는 삭제 버튼: 삭제</div>
+          <div id="diary-list" class="stack" style="max-height:460px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 입시 -->
+    <section id="tab-guide" class="tab-panel hidden">
+      <div class="card stack">
+        <div class="between">
+          <h2 style="margin:0;font-size:16px;font-weight:800;">2028 KAAB 건축학과 입시 가이드</h2>
+          <span class="badge mono green">2028 SCHEME</span>
+        </div>
+
+        <div class="sub-box" style="border-left:4px solid var(--primary);">
+          <strong class="green" style="font-size:13px;">1. 2028 통합형 수능 확정안 요약</strong>
+          <p class="muted" style="margin:5px 0 0;line-height:1.6;">
+            국어·수학 선택과목 폐지(전원 공통 출제). 탐구영역은 통합사회·통합과학 모두 필수 응시하며,
+            과목당 25문항 40분(총 50문항 80분), 1.5·2·2.5점 배점으로 개편됩니다. 고교 내신은 5등급 상대평가로 전환됩니다.
+          </p>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:800;margin-bottom:8px;">2. 목표 3개 대학 2028 시행계획 비교 (KAAB 5년제)</div>
+          <div class="grid-3">
+            <div class="sub-box stack" style="gap:5px;">
+              <strong class="green" style="font-size:13px;">연세대 건축공학과</strong>
+              <div class="muted">정시: 학생부 서류종합평가 100점 신설 (수능 900 + 서류 100)</div>
+              <div class="muted">수시: 추천형 서류 20% 도입, 논술 수능최저(3합 6) 신설</div>
+              <div class="muted">권장과목: 미적분II · 기하 · 과학 진로선택 3과목 이상</div>
+            </div>
+            <div class="sub-box stack" style="gap:5px;">
+              <strong class="green" style="font-size:13px;">고려대 건축학과</strong>
+              <div class="muted">정시: 일반(수능 100%) / 교과우수(수능 80 + 교과 20, 현역 전용)</div>
+              <div class="muted">수시: 학교추천 수능최저 폐지(교과 80 + 서류 20)</div>
+              <div class="muted">학업우수 면접 20% 신설(4합 9), 계열적합 서류 100%</div>
+            </div>
+            <div class="sub-box stack" style="gap:5px;">
+              <strong class="green" style="font-size:13px;">강원대(춘천) 건축학과</strong>
+              <div class="muted">정시: 수능 100% 기준 안정권 전략 확보</div>
+              <div class="muted">수시 교과: 5등급제(석차등급 80% + 성취도 20% + 출결 가감점)</div>
+              <div class="muted">학종: 학업역량 평가 비중 50% 확대</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:800;margin-bottom:8px;">3. 2027~2028 입시 일정 로드맵</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr style="text-align:left;"><th style="width:105px;">시기</th><th style="width:155px;">주요 일정</th><th>핵심 점검 사항</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono green" style="font-weight:700;">2027.05</td><td>최종 수시모집요강</td><td class="muted">연세대·고려대·강원대 최종 반영비율 및 전형 세부사항 확정</td></tr>
+                <tr><td class="mono green" style="font-weight:700;">2027.06 / 09</td><td>평가원 모의평가</td><td class="muted">통합사회·통합과학 각 25문항 40분 시간 안배 실전 점검</td></tr>
+                <tr><td class="mono green" style="font-weight:700;">2027.11.18</td><td>2028 수능 시험일</td><td class="muted">2028 통합형 수능 첫 시행 본고사</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sub-box stack">
+          <strong style="font-size:13px;">4. 개인 입시 정책 메모장</strong>
+          <form id="form-memo" class="row">
+            <input id="input-memo" type="text" class="input" style="flex:1;min-width:180px;" placeholder="세특 주제, 권장과목 이수 계획, 모집요강 변경사항 기록" required />
+            <button type="submit" class="btn btn-primary">메모 추가</button>
+          </form>
+          <div id="memo-list" class="stack" style="gap:6px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 비서 -->
+    <section id="tab-assistant" class="tab-panel hidden">
+      <div class="card stack">
+        <div>
+          <h2 style="margin:0;font-size:16px;font-weight:800;">로컬 AI 학습 · 규율 브리핑 비서</h2>
+          <p class="muted" style="margin:2px 0 0;">저장된 규율, 공부 시간표, 음성 일기, 2028 입시 데이터를 실시간으로 분석해 답변합니다.</p>
+        </div>
+        <div id="quick-brief-btns" class="row">
+          <button type="button" class="btn btn-sm btn-primary quick-btn" data-q="오늘 종합 브리핑">오늘 종합 브리핑</button>
+          <button type="button" class="btn btn-sm quick-btn" data-q="공부 시간 분석">공부 시간 분석</button>
+          <button type="button" class="btn btn-sm quick-btn" data-q="규율 취약점 진단">규율 취약점 진단</button>
+          <button type="button" class="btn btn-sm quick-btn" data-q="2028 정시 전략 요약">2028 정시 전략 요약</button>
+        </div>
+        <div id="chat-log" class="chat-box"></div>
+        <form id="form-chat" class="row">
+          <input id="input-chat" type="text" class="input" style="flex:1;min-width:180px;" placeholder="질문을 입력하세요 (예: 오늘 공부 분석해줘, 연세대 정시 전략)" required />
+          <button type="submit" class="btn btn-primary">전송</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Fixed Bottom Nav -->
+  <nav class="bottom-nav" aria-label="모바일 메뉴">
+    <button type="button" class="bnav-btn active" data-tab="habits">규율</button>
+    <button type="button" class="bnav-btn" data-tab="study">시간표</button>
+    <button type="button" class="bnav-btn" data-tab="diary">일기</button>
+    <button type="button" class="bnav-btn" data-tab="guide">입시</button>
+    <button type="button" class="bnav-btn" data-tab="assistant">비서</button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'ARCHI_PLAN_2028_PERSISTENT_V1';
+      var QUOTE_KEY = 'ARCHI_PLAN_2028_LAST_QUOTE';
+      var THEME_KEY = 'ARCHI_PLAN_2028_THEME';
+      var IDB_NAME = 'ArchiPlan2028DB';
+      var IDB_STORE = 'state';
+
+      var DEFAULT_HABITS = [
+        '오전 6시 기상', '농구1시간', '8시까지 등교', '10시 30분 귀가',
+        '기타 30분', '앱 개발', '12시 취침'
+      ];
+      var SUBJECTS = {
+        '수학': '#214E3A',
+        '국어': '#2F5D62',
+        '영어': '#3B7A57',
+        '통합과학': '#4E6E5D',
+        '통합사회': '#758467',
+        '취미': '#8C6D3F'
+      };
+      var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+      var COND_SCORE = { '최상': 5, '좋음': 4, '보통': 3, '피곤': 2, '지침': 1 };
+
+      var QUOTES = [
+        { t: '우리는 반복적으로 행하는 것의 결과물이다. 탁월함은 행동이 아니라 습관이다.', a: '아리스토텔레스' },
+        { t: '목표의 수준으로 올라서는 것이 아니라, 시스템의 수준으로 내려앉는다.', a: '제임스 클리어' },
+        { t: '규율은 자유와 같다. 스스로를 통제할수록 더 큰 자유를 얻는다.', a: '조코 윌링크' },
+        { t: '규율은 목표와 성취를 잇는 다리다.', a: '짐 론' },
+        { t: '매일 1%씩 나아지면 1년 뒤에는 37배 성장해 있다.', a: '제임스 클리어' },
+        { t: '작은 규율을 매일 지키는 사람이 결국 큰 성취를 이룬다.', a: '세네카' },
+        { t: '신은 디테일에 있다. 매일의 작은 기준이 위대한 건축을 만든다.', a: '미스 반 데어 로에' },
+        { t: '감정은 변덕스럽지만, 정해진 루틴은 배신하지 않는다.', a: '마르쿠스 아우렐리우스' },
+        { t: '기분이 내킬 때만 하는 것은 취미이고, 기분과 상관없이 해내는 것이 규율이다.', a: '조코 윌링크' },
+        { t: '완벽한 계획보다 오늘 실행한 하나의 체크 표시가 더 강하다.', a: '제임스 클리어' },
+        { t: '위대한 구조물은 단단한 기초와 반복된 시공에서 탄생한다.', a: '르 코르뷔지에' },
+        { t: '아침 첫 한 시간을 지배하는 사람이 하루 전체를 지배한다.', a: '벤저민 프랭클린' },
+        { t: '꾸준함은 평범한 재능을 비범한 결과로 바꾸는 유일한 힘이다.', a: '윌 듀런트' },
+        { t: '동기부여는 시작하게 만들지만, 습관은 계속하게 만든다.', a: '짐 륜' },
+        { t: '습관은 복리로 쌓인다. 오늘의 묵묵한 반복이 내일의 격차를 만든다.', a: '제임스 클리어' },
+        { t: '오늘의 작은 선택을 가볍게 여기지 마라. 그것이 내일의 표준이 된다.', a: '에픽테토스' },
+        { t: '건축은 공간에 질서를 부여하는 일이고, 규율은 시간에 질서를 부여하는 일이다.', a: '루이스 칸' },
+        { t: '가장 어려운 날에 지켜낸 루틴이 가장 큰 자신감을 만든다.', a: '데이비드 고긴스' },
+        { t: '성공은 매일 반복되는 작은 노력들의 합이다.', a: '로버트 콜리어' },
+        { t: '계획 없는 열정은 흩어지지만, 기록된 규율은 실력으로 남는다.', a: '피터 드러커' },
+        { t: '스스로와의 약속을 지키는 횟수가 곧 자존감의 크기다.', a: '브라이언 트레이시' },
+        { t: '속도보다 방향, 방향보다 멈추지 않는 리듬이 중요하다.', a: '안도 다다오' },
+        { t: '오늘 하루를 설계하지 않으면, 결국 우연에 하루를 맡기게 된다.', a: '스티븐 코비' },
+        { t: '탁월한 결과는 거창한 결심이 아니라 지루한 기본기의 반복에서 나온다.', a: '코비 브라이언트' },
+        { t: '규율은 지금 당장 하고 싶은 것과 가장 이루고 싶은 것 사이에서 후자를 택하는 힘이다.', a: '에이브러햄 링컨' },
+        { t: '기록되지 않은 시간은 흐르지만, 기록된 시간은 자산이 된다.', a: '벤저민 프랭클린' },
+        { t: '단단한 습관 하나가 수십 번의 결심보다 오래간다.', a: '찰스 두히그' },
+        { t: '실력은 영감이 떠오를 때가 아니라 책상에 앉아 버틸 때 자란다.', a: '스티븐 킹' },
+        { t: '매일 같은 시간에 같은 기준을 지키는 사람은 결국 흔들리지 않는다.', a: '세네카' },
+        { t: '오늘의 규율이 2028년 합격의 도면을 완성한다.', a: 'ARCHI-PLAN 2028' }
+      ];
+
+      /* Standalone App (PWA) Manifest & High-Res PNG Icon Generator */
+      function initStandaloneApp() {
+        try {
+          function makeIconPng(size) {
+            var c = document.createElement('canvas');
+            c.width = size; c.height = size;
+            var ctx = c.getContext('2d');
+            if (!ctx) return '';
+            ctx.fillStyle = '#214E3A';
+            ctx.fillRect(0, 0, size, size);
+            ctx.strokeStyle = '#F5F1E8';
+            ctx.lineWidth = Math.max(4, Math.round(size * 0.032));
+            var pad = Math.round(size * 0.065);
+            ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
+            ctx.fillStyle = '#F5F1E8';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '800 ' + Math.round(size * 0.44) + 'px sans-serif';
+            ctx.fillText('A', size / 2, size * 0.46);
+            ctx.fillStyle = '#EAE3D5';
+            ctx.font = '700 ' + Math.round(size * 0.15) + 'px monospace';
+            ctx.fillText('2028', size / 2, size * 0.78);
+            return c.toDataURL('image/png');
+          }
+          var icon192 = makeIconPng(192);
+          var icon512 = makeIconPng(512);
+          if (icon192) {
+            var appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+            if (appleLink) appleLink.href = icon192;
+          }
+          var manifest = {
+            name: 'ARCHI-PLAN 2028',
+            short_name: 'ARCHI 2028',
+            description: 'KAAB 건축학과 입시 · 생활 패턴화',
+            start_url: window.location.href,
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#F5F1E8',
+            theme_color: '#214E3A',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          var link = document.getElementById('pwa-manifest');
+          if (!link) {
+            link = document.createElement('link');
+            link.id = 'pwa-manifest';
+            link.rel = 'manifest';
+            document.head.appendChild(link);
+          }
+          var blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          link.href = URL.createObjectURL(blob);
+        } catch (e) {}
+      }
+
+      /* Safe Storage & Dual IndexedDB Mirror */
+      var memStore = {};
+      function getLS(k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
+      }
+      function setLS(k, v) {
+        memStore[k] = v;
+        try { window.localStorage.setItem(k, v); } catch (e) {}
+      }
+      function mirrorIDB(payload) {
+        try {
+          if (!window.indexedDB) return;
+          var req = window.indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = function (e) {
+            var db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = function (e) {
+            try {
+              var db = e.target.result;
+              var tx = db.transaction(IDB_STORE, 'readwrite');
+              tx.objectStore(IDB_STORE).put(payload, STORAGE_KEY);
+            } catch (err) {}
+          };
+        } catch (e) {}
+      }
+
+      /* Helpers */
+      function $(id) { return document.getElementById(id); }
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function toISO(ms) {
+        var d = ms ? new Date(ms) : new Date();
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
+      function toHM(ms) {
+        var d = new Date(ms);
+        return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      }
+      function fmtHMS(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        return pad2(Math.floor(s / 3600)) + ':' + pad2(Math.floor((s % 3600) / 60)) + ':' + pad2(s % 60);
+      }
+      function fmtDur(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var h = Math.floor(m / 60);
+        var r = m % 60;
+        if (h > 0 && r > 0) return h + '시간 ' + r + '분';
+        if (h > 0) return h + '시간';
+        return m > 0 ? m + '분' : s + '초';
+      }
+      function esc(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function normSubj(s) {
+        if (s === '건축/취미') return '취미';
+        return SUBJECTS[s] ? s : '취미';
+      }
+      function shiftISO(iso, deltaDays) {
+        var p = String(iso || toISO()).split('-');
+        var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + deltaDays);
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
+
+      var toastTimer = null;
+      function toast(msg) {
+        var el = $('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2200);
+      }
+
+      /* State */
+      function defaultTimer() {
+        return {
+          status: 'idle',
+          subject: '수학',
+          memo: '',
+          firstStartedAt: null,
+          lastResumedAt: null,
+          accumulatedMs: 0,
+          guardMode: false,
+          leaveCount: 0,
+          pendingAlert: 0
+        };
+      }
+      function defaultState() {
+        return {
+          habits: DEFAULT_HABITS.map(function (n, i) { return { id: 'h_' + (i + 1), name: n }; }),
+          habitChecks: {},
+          wellness: {},
+          studyLogs: [],
+          diaries: [],
+          policyMemos: [],
+          activeTimer: defaultTimer()
+        };
+      }
+      function sanitize(raw) {
+        var base = defaultState();
+        if (!raw || typeof raw !== 'object') return base;
+        var habits = Array.isArray(raw.habits) && raw.habits.length > 0
+          ? raw.habits.filter(function (h) { return h && h.name; }).map(function (h, i) { return { id: String(h.id || ('h_' + i)), name: String(h.name).trim() }; })
+          : base.habits;
+        var t = raw.activeTimer && typeof raw.activeTimer === 'object' ? raw.activeTimer : defaultTimer();
+        var st = t.status || (t.running ? (t.paused ? 'paused' : 'running') : 'idle');
+        return {
+          habits: habits,
+          habitChecks: raw.habitChecks && typeof raw.habitChecks === 'object' ? raw.habitChecks : {},
+          wellness: raw.wellness && typeof raw.wellness === 'object' ? raw.wellness : {},
+          studyLogs: Array.isArray(raw.studyLogs) ? raw.studyLogs.map(function (l) {
+            return {
+              id: String(l.id || ('s_' + Math.random())),
+              date: String(l.date || toISO()),
+              startTime: String(l.startTime || '09:00'),
+              endTime: String(l.endTime || '09:10'),
+              durationSec: Math.max(0, Number(l.durationSec) || 0),
+              subject: normSubj(l.subject),
+              note: String(l.note || '')
+            };
+          }) : [],
+          diaries: Array.isArray(raw.diaries) ? raw.diaries : [],
+          policyMemos: Array.isArray(raw.policyMemos) ? raw.policyMemos : [],
+          activeTimer: {
+            status: (st === 'running' || st === 'paused') ? st : 'idle',
+            subject: normSubj(t.subject),
+            memo: String(t.memo || ''),
+            firstStartedAt: Number(t.firstStartedAt) || null,
+            lastResumedAt: Number(t.lastResumedAt) || null,
+            accumulatedMs: Math.max(0, Number(t.accumulatedMs) || 0),
+            guardMode: !!t.guardMode,
+            leaveCount: Math.max(0, Number(t.leaveCount) || 0),
+            pendingAlert: Math.max(0, Number(t.pendingAlert) || 0)
+          }
+        };
+      }
+
+      var state = defaultState();
+      function loadState() {
+        try {
+          var s = getLS(STORAGE_KEY);
+          if (s) state = sanitize(JSON.parse(s));
+        } catch (e) { state = defaultState(); }
+      }
+      function saveState() {
+        try {
+          var str = JSON.stringify(state);
+          setLS(STORAGE_KEY, str);
+          mirrorIDB(str);
+        } catch (e) {}
+      }
+
+      var now = new Date();
+      var ui = {
+        year: now.getFullYear(),
+        month: now.getMonth() + 1,
+        week: 'all',
+        studyDate: toISO(),
+        diaryCond: '좋음',
+        editDiaryId: null
+      };
+
+      /* Device Badge & D-Day */
+      function updateDeviceBadge() {
+        var w = window.innerWidth;
+        $('device-badge').textContent = w < 768 ? '모바일' : (w < 1024 ? '태블릿' : '데스크톱');
+      }
+      function getDday() {
+        var target = new Date('2027-11-18T00:00:00+09:00');
+        var d = new Date(); d.setHours(0, 0, 0, 0);
+        return Math.ceil((target.getTime() - d.getTime()) / 86400000);
+      }
+
+      /* Reusable Modal */
+      var modalOkFn = null;
+      var modalCancelFn = null;
+      function openModal(opt) {
+        $('modal-kicker').textContent = opt.kicker || 'INFO';
+        $('modal-meta').textContent = opt.meta || '';
+        $('modal-title').textContent = opt.title || '';
+        $('modal-desc').textContent = opt.desc || '';
+        var inp = $('modal-input'), ta = $('modal-textarea'), ex = $('modal-extra');
+        inp.classList.add('hidden'); ta.classList.add('hidden'); ex.classList.add('hidden'); ex.innerHTML = '';
+        if (opt.mode === 'input') { inp.classList.remove('hidden'); inp.value = opt.val || ''; }
+        if (opt.mode === 'textarea') { ta.classList.remove('hidden'); ta.value = opt.val || ''; ta.readOnly = !!opt.ro; }
+        if (opt.extraHtml) { ex.classList.remove('hidden'); ex.innerHTML = opt.extraHtml; }
+        $('modal-cancel').classList.toggle('hidden', !!opt.hideCancel);
+        $('modal-cancel').textContent = opt.cancelText || '취소';
+        $('modal-ok').textContent = opt.okText || '확인';
+        $('modal-ok').className = 'btn ' + (opt.danger ? 'btn-danger' : 'btn-primary');
+        modalOkFn = opt.onOk || closeModal;
+        modalCancelFn = opt.onCancel || closeModal;
+        $('app-modal').classList.remove('hidden');
+      }
+      function closeModal() {
+        $('app-modal').classList.add('hidden');
+        modalOkFn = null;
+        modalCancelFn = null;
+      }
+
+      /* Opening Quote Modal */
+      function showQuoteModal() {
+        var last = Number(getLS(QUOTE_KEY));
+        var idx = Math.floor(Math.random() * QUOTES.length);
+        if (idx === last) idx = (idx + 1) % QUOTES.length;
+        setLS(QUOTE_KEY, String(idx));
+        var q = QUOTES[idx];
+        openModal({
+          kicker: 'DAILY DISCIPLINE',
+          meta: pad2(idx + 1) + ' / ' + pad2(QUOTES.length),
+          title: '오늘의 규율 명언',
+          desc: '"' + q.t + '"\n\n- ' + q.a,
+          cancelText: '다른 명언',
+          okText: '오늘 시작하기',
+          onCancel: showQuoteModal,
+          onOk: closeModal
+        });
+      }
+
+      /* Calculations for KPIs & Charts */
+      function chkKey(id, y, m, d) { return id + '|' + y + '-' + pad2(m) + '-' + pad2(d); }
+      function getMonthStats(y, m) {
+        var totalDays = new Date(y, m, 0).getDate();
+        var hCount = state.habits.length;
+        var dailyPct = [];
+        var perfectDays = 0;
+        var sumPct = 0;
+        var activeDays = 0;
+        var curStreak = 0, bestStreak = 0, run = 0;
+        var todayISO = toISO();
+
+        for (var d = 1; d <= totalDays; d++) {
+          var done = 0;
+          for (var i = 0; i < hCount; i++) {
+            if (state.habitChecks[chkKey(state.habits[i].id, y, m, d)]) done++;
+          }
+          var pct = hCount ? Math.round((done / hCount) * 100) : 0;
+          dailyPct.push({ day: d, pct: pct, done: done });
+          var iso = y + '-' + pad2(m) + '-' + pad2(d);
+          if (iso <= todayISO) { sumPct += pct; activeDays++; }
+          if (hCount > 0 && done === hCount) {
+            perfectDays++;
+            run++;
+            if (run > bestStreak) bestStreak = run;
+          } else {
+            run = 0;
+          }
+        }
+        var checkD = new Date();
+        for (var back = 0; back < 365; back++) {
+          var isoB = toISO(checkD.getTime() - back * 86400000);
+          var ok = hCount > 0 && state.habits.every(function (h) { return !!state.habitChecks[h.id + '|' + isoB]; });
+          if (ok) curStreak++;
+          else if (back > 0) break;
+        }
+        var monthAvg = activeDays ? Math.round(sumPct / activeDays) : 0;
+        return { totalDays: totalDays, dailyPct: dailyPct, perfectDays: perfectDays, monthAvg: monthAvg, curStreak: curStreak, bestStreak: bestStreak };
+      }
+
+      function renderKPIs() {
+        var today = toISO();
+        var hCount = state.habits.length;
+        var doneToday = state.habits.filter(function (h) { return !!state.habitChecks[h.id + '|' + today]; }).length;
+        var todayPct = hCount ? Math.round((doneToday / hCount) * 100) : 0;
+        $('kpi-today-pct').textContent = todayPct + '%';
+        $('kpi-today-cnt').textContent = doneToday + ' / ' + hCount + ' 완료';
+
+        var ms = getMonthStats(ui.year, ui.month);
+        $('kpi-month-pct').textContent = ms.monthAvg + '%';
+        $('kpi-month-label').textContent = ui.year + '.' + pad2(ui.month) + ' 기준';
+
+        var totSec = state.studyLogs.reduce(function (a, l) { return a + (l.durationSec || 0); }, 0);
+        var todaySec = state.studyLogs.filter(function (l) { return l.date === today; }).reduce(function (a, l) { return a + (l.durationSec || 0); }, 0);
+        var totH = Math.floor(totSec / 3600), totM = Math.floor((totSec % 3600) / 60);
+        $('kpi-study-total').textContent = totH + '시간 ' + totM + '분';
+        $('kpi-study-today').textContent = '오늘 ' + (todaySec ? fmtDur(todaySec) : '0분');
+
+        $('kpi-perfect-days').textContent = ms.perfectDays + '일';
+        $('kpi-streak-sub').textContent = '현재 연속 ' + ms.curStreak + '일';
+
+        $('stat-perfect').textContent = ms.perfectDays + '일';
+        $('stat-cur-streak').textContent = ms.curStreak + '일';
+        $('stat-best-streak').textContent = ms.bestStreak + '일';
+      }
+
+      /* TAB 1: Habits & Pure SVG Charts */
+      function getVisibleDays() {
+        var total = new Date(ui.year, ui.month, 0).getDate();
+        var arr = [];
+        for (var d = 1; d <= total; d++) {
+          if (ui.week === 'all') arr.push(d);
+          else {
+            var w = Number(ui.week);
+            if (d >= (w - 1) * 7 + 1 && d <= Math.min(total, w * 7)) arr.push(d);
+          }
+        }
+        return arr;
+      }
+
+      function renderHabits() {
+        $('habit-month-label').textContent = ui.year + '년 ' + pad2(ui.month) + '월';
+        document.querySelectorAll('.week-btn').forEach(function (b) {
+          b.classList.toggle('btn-primary', b.dataset.week === ui.week);
+        });
+        var days = getVisibleDays(), today = toISO();
+        var th = '<tr><th class="sticky-col">My Habits (' + state.habits.length + '개)</th>';
+        days.forEach(function (d) {
+          var iso = ui.year + '-' + pad2(ui.month) + '-' + pad2(d);
+          var wd = WEEKDAYS[new Date(ui.year, ui.month - 1, d).getDay()];
+          var hl = iso === today ? 'background:var(--primary);color:#FBF9F4;' : '';
+          th += '<th class="mono" style="text-align:center;min-width:30px;padding:4px 2px;' + hl + '"><div style="font-size:9px;opacity:0.85;">' + wd + '</div><div>' + d + '</div></th>';
+        });
+        th += '<th class="mono" style="text-align:center;min-width:62px;">달성</th></tr>';
+        $('habit-thead').innerHTML = th;
+
+        var totalMonthDays = new Date(ui.year, ui.month, 0).getDate();
+        var tb = '';
+        state.habits.forEach(function (h, idx) {
+          var cnt = 0;
+          for (var md = 1; md <= totalMonthDays; md++) {
+            if (state.habitChecks[chkKey(h.id, ui.year, ui.month, md)]) cnt++;
+          }
+          var pct = totalMonthDays ? Math.round((cnt / totalMonthDays) * 100) : 0;
+          var cells = '';
+          days.forEach(function (d) {
+            var on = !!state.habitChecks[chkKey(h.id, ui.year, ui.month, d)];
+            cells += '<td style="text-align:center;padding:3px;"><button type="button" class="chk-btn' + (on ? ' on' : '') + '" data-hid="' + esc(h.id) + '" data-day="' + d + '">' + (on ? 'V' : '') + '</button></td>';
+          });
+          tb += '<tr class="h-row" data-hid="' + esc(h.id) + '"><td class="habit-name-cell" data-hid="' + esc(h.id) + '"><span class="h-idx mono muted" style="margin-right:6px;">' + (idx + 1) + '.</span>' + esc(h.name) + '</td>' + cells + '<td class="mono green" style="text-align:center;font-weight:800;font-size:11px;">' + cnt + ' (' + pct + '%)</td></tr>';
+        });
+        $('habit-tbody').innerHTML = tb || '<tr><td colspan="' + (days.length + 2) + '" class="muted" style="text-align:center;padding:16px;">규율을 추가해 주세요.</td></tr>';
+
+        renderKPIs();
+        renderCharts();
+      }
+
+      function renderCharts() {
+        var ms = getMonthStats(ui.year, ui.month);
+        var visDays = getVisibleDays();
+
+        /* 1. Daily Completion Bar Chart SVG */
+        var W = 460, H = 150, padL = 28, padR = 8, padT = 14, padB = 22;
+        var innerW = W - padL - padR, innerH = H - padT - padB;
+        var barStep = innerW / Math.max(1, visDays.length);
+        var barW = Math.max(4, Math.min(22, barStep * 0.68));
+        var svg1 = '<svg class="svg-chart" viewBox="0 0 ' + W + ' ' + H + '">';
+        svg1 += '<line x1="' + padL + '" y1="' + padT + '" x2="' + (W - padR) + '" y2="' + padT + '" stroke="var(--border-strong)" stroke-dasharray="3,3"/>';
+        svg1 += '<line x1="' + padL + '" y1="' + (padT + innerH / 2) + '" x2="' + (W - padR) + '" y2="' + (padT + innerH / 2) + '" stroke="var(--border)" stroke-dasharray="3,3"/>';
+        svg1 += '<line x1="' + padL + '" y1="' + (padT + innerH) + '" x2="' + (W - padR) + '" y2="' + (padT + innerH) + '" stroke="var(--border-strong)"/>';
+        svg1 += '<text x="2" y="' + (padT + 4) + '" font-size="9" fill="var(--muted)" class="mono">100</text>';
+        svg1 += '<text x="6" y="' + (padT + innerH / 2 + 3) + '" font-size="9" fill="var(--muted)" class="mono">50</text>';
+        visDays.forEach(function (d, i) {
+          var item = ms.dailyPct[d - 1] || { pct: 0 };
+          var bh = (item.pct / 100) * innerH;
+          var x = padL + i * barStep + (barStep - barW) / 2;
+          var y = padT + innerH - bh;
+          svg1 += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, bh).toFixed(1) + '" fill="var(--primary)"/>';
+          if (visDays.length <= 10 || d % 5 === 0 || d === 1) {
+            svg1 += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="var(--muted)" class="mono">' + d + '</text>';
+          }
+        });
+        svg1 += '</svg>';
+        $('chart-daily-wrap').innerHTML = svg1;
+
+        /* 2. Weekly Average Bar Chart SVG */
+        var weeks = [1, 2, 3, 4, 5].map(function (w) {
+          var s = (w - 1) * 7 + 1, e = Math.min(ms.totalDays, w * 7);
+          if (s > ms.totalDays) return { label: 'W' + w, avg: 0 };
+          var sum = 0, c = 0;
+          for (var d = s; d <= e; d++) { sum += ms.dailyPct[d - 1].pct; c++; }
+          return { label: 'Week ' + w, avg: c ? Math.round(sum / c) : 0 };
+        });
+        var svg2 = '<svg class="svg-chart" viewBox="0 0 ' + W + ' ' + H + '">';
+        svg2 += '<line x1="' + padL + '" y1="' + padT + '" x2="' + (W - padR) + '" y2="' + padT + '" stroke="var(--border-strong)" stroke-dasharray="3,3"/>';
+        svg2 += '<line x1="' + padL + '" y1="' + (padT + innerH) + '" x2="' + (W - padR) + '" y2="' + (padT + innerH) + '" stroke="var(--border-strong)"/>';
+        var wStep = innerW / 5, wBar = 44;
+        weeks.forEach(function (wk, i) {
+          var bh = (wk.avg / 100) * innerH;
+          var x = padL + i * wStep + (wStep - wBar) / 2;
+          var y = padT + innerH - bh;
+          svg2 += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + wBar + '" height="' + Math.max(0, bh).toFixed(1) + '" fill="var(--secondary)"/>';
+          svg2 += '<text x="' + (x + wBar / 2).toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)" class="mono">' + wk.avg + '%</text>';
+          svg2 += '<text x="' + (x + wBar / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" fill="var(--muted)" class="mono">' + wk.label + '</text>';
+        });
+        svg2 += '</svg>';
+        $('chart-weekly-wrap').innerHTML = svg2;
+
+        /* 3. Overall Wellness Dual-Line SVG Chart */
+        var todayW = state.wellness[toISO()] || { cond: 0, focus: 0 };
+        document.querySelectorAll('#wellness-cond-btns .score-btn').forEach(function (b) {
+          b.classList.toggle('active-ochre', Number(b.dataset.val) === todayW.cond);
+        });
+        document.querySelectorAll('#wellness-focus-btns .score-btn').forEach(function (b) {
+          b.classList.toggle('active', Number(b.dataset.val) === todayW.focus);
+        });
+
+        var ptsFocus = [], ptsCond = [];
+        var stepX = innerW / Math.max(1, ms.totalDays - 1);
+        for (var d = 1; d <= ms.totalDays; d++) {
+          var iso = ui.year + '-' + pad2(ui.month) + '-' + pad2(d);
+          var wObj = state.wellness[iso];
+          var px = padL + (d - 1) * stepX;
+          if (wObj && wObj.focus) {
+            var pyF = padT + innerH - ((wObj.focus - 1) / 4) * innerH;
+            ptsFocus.push(px.toFixed(1) + ',' + pyF.toFixed(1));
+          }
+          if (wObj && wObj.cond) {
+            var pyC = padT + innerH - ((wObj.cond - 1) / 4) * innerH;
+            ptsCond.push(px.toFixed(1) + ',' + pyC.toFixed(1));
+          }
+        }
+        var svg3 = '<svg class="svg-chart" viewBox="0 0 ' + W + ' ' + H + '">';
+        for (var lv = 1; lv <= 5; lv++) {
+          var ly = padT + innerH - ((lv - 1) / 4) * innerH;
+          svg3 += '<line x1="' + padL + '" y1="' + ly.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + ly.toFixed(1) + '" stroke="var(--border)" stroke-dasharray="2,3"/>';
+          svg3 += '<text x="8" y="' + (ly + 3).toFixed(1) + '" font-size="9" fill="var(--muted)" class="mono">' + lv + '</text>';
+        }
+        if (ptsFocus.length > 1) {
+          svg3 += '<polyline fill="none" stroke="var(--primary)" stroke-width="2.2" points="' + ptsFocus.join(' ') + '"/>';
+        }
+        if (ptsCond.length > 1) {
+          svg3 += '<polyline fill="none" stroke="var(--ochre)" stroke-width="2.2" stroke-dasharray="5,3" points="' + ptsCond.join(' ') + '"/>';
+        }
+        ptsFocus.forEach(function (pt) {
+          var c = pt.split(',');
+          svg3 += '<rect x="' + (Number(c[0]) - 2.5).toFixed(1) + '" y="' + (Number(c[1]) - 2.5).toFixed(1) + '" width="5" height="5" fill="var(--primary)"/>';
+        });
+        ptsCond.forEach(function (pt) {
+          var c = pt.split(',');
+          svg3 += '<rect x="' + (Number(c[0]) - 2.5).toFixed(1) + '" y="' + (Number(c[1]) - 2.5).toFixed(1) + '" width="5" height="5" fill="var(--ochre)"/>';
+        });
+        if (!ptsFocus.length && !ptsCond.length) {
+          svg3 += '<text x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle" font-size="11" fill="var(--muted)">위 버튼으로 오늘의 컨디션과 집중도를 기록해 주세요.</text>';
+        }
+        svg3 += '</svg>';
+        $('chart-wellness-wrap').innerHTML = svg3;
+      }
+
+      /* 2-Stage Long-Press & Live Drag Reorder on Habits */
+      var drag = { on: false, pid: null, hid: null, row: null, sx: 0, sy: 0, phase: 0, t1: null, t2: null, moved: false };
+      function clearDragTimers() {
+        if (drag.t1) { clearTimeout(drag.t1); drag.t1 = null; }
+        if (drag.t2) { clearTimeout(drag.t2); drag.t2 = null; }
+      }
+      function moveHabitBy(hid, delta) {
+        var i = state.habits.findIndex(function (h) { return h.id === hid; });
+        var j = i + delta;
+        if (i < 0 || j < 0 || j >= state.habits.length) return;
+        var item = state.habits.splice(i, 1)[0];
+        state.habits.splice(j, 0, item);
+        saveState(); renderHabits();
+      }
+      function openHabitModal(hid) {
+        var h = state.habits.find(function (x) { return x.id === hid; });
+        if (!h) return;
+        openModal({
+          kicker: 'EDIT HABIT', title: '규율 수정 및 순서 이동',
+          mode: 'input', val: h.name, okText: '저장',
+          extraHtml: '<button type="button" class="btn btn-sm" id="m-up">위로 이동</button><button type="button" class="btn btn-sm" id="m-dn">아래로 이동</button><button type="button" class="btn btn-sm btn-danger" id="m-del" style="margin-left:auto;">삭제</button>',
+          onOk: function () {
+            var v = $('modal-input').value.trim();
+            if (v) { h.name = v; saveState(); renderHabits(); }
+            closeModal();
+          }
+        });
+        $('m-up').addEventListener('click', function () { moveHabitBy(hid, -1); });
+        $('m-dn').addEventListener('click', function () { moveHabitBy(hid, 1); });
+        $('m-del').addEventListener('click', function () {
+          state.habits = state.habits.filter(function (x) { return x.id !== hid; });
+          saveState(); renderHabits(); closeModal(); toast('규율이 삭제되었습니다.');
+        });
+      }
+      function onHabitPointerMove(e) {
+        if (!drag.on || e.pointerId !== drag.pid) return;
+        if (drag.phase === 0) {
+          if (Math.abs(e.clientX - drag.sx) > 12 || Math.abs(e.clientY - drag.sy) > 12) {
+            clearDragTimers(); drag.on = false;
+            window.removeEventListener('pointermove', onHabitPointerMove);
+            window.removeEventListener('pointerup', onHabitPointerUp);
+          }
+          return;
+        }
+        if (drag.phase === 2) {
+          e.preventDefault();
+          var tbody = $('habit-tbody');
+          var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr.h-row'));
+          var cur = rows.indexOf(drag.row), target = cur;
+          for (var i = 0; i < rows.length; i++) {
+            var r = rows[i].getBoundingClientRect();
+            if (e.clientY < r.top + r.height / 2) { target = i; break; }
+            if (i === rows.length - 1) target = i;
+          }
+          if (target !== cur && cur !== -1) {
+            var si = state.habits.findIndex(function (x) { return x.id === drag.hid; });
+            if (si !== -1) {
+              var it = state.habits.splice(si, 1)[0];
+              state.habits.splice(target, 0, it);
+            }
+            if (target < cur) tbody.insertBefore(drag.row, rows[target]);
+            else tbody.insertBefore(drag.row, rows[target].nextSibling);
+            tbody.querySelectorAll('tr.h-row .h-idx').forEach(function (sp, idx) { sp.textContent = (idx + 1) + '.'; });
+            drag.moved = true;
+          }
+        }
+      }
+      function onHabitPointerUp(e) {
+        if (!drag.on || (e && e.pointerId !== drag.pid)) return;
+        var ph = drag.phase, hid = drag.hid, mv = drag.moved;
+        clearDragTimers();
+        window.removeEventListener('pointermove', onHabitPointerMove);
+        window.removeEventListener('pointerup', onHabitPointerUp);
+        if (drag.row) drag.row.classList.remove('row-del', 'row-drag');
+        $('habit-drag-banner').classList.add('hidden');
+        drag.on = false;
+        if (ph === 0) openHabitModal(hid);
+        else if (ph === 1) {
+          openModal({
+            kicker: 'DELETE HABIT', title: '이 규율을 삭제할까요?',
+            desc: '삭제하면 목록에서 즉시 제거됩니다.',
+            danger: true, okText: '삭제',
+            onOk: function () {
+              state.habits = state.habits.filter(function (x) { return x.id !== hid; });
+              saveState(); renderHabits(); closeModal(); toast('규율이 삭제되었습니다.');
+            }
+          });
+        } else if (ph === 2 && mv) {
+          saveState(); renderHabits(); toast('규율 위치가 저장되었습니다.');
+        }
+      }
+
+      /* TAB 2: Real-Clock Stopwatch, Silent Focus Guard & Daily Timetable */
+      var swTick = null;
+      var ORIG_TITLE = document.title;
+
+      function requestNotifPermission(showFeedback) {
+        try {
+          if (!('Notification' in window)) {
+            if (showFeedback) toast('이 브라우저는 상단 알림을 지원하지 않습니다. 복귀 시 경고창으로 안내됩니다.');
+            renderGuardUI();
+            return;
+          }
+          if (Notification.permission === 'granted') {
+            if (showFeedback) toast('이탈 시 무음 상단 알림이 이미 켜져 있습니다.');
+            renderGuardUI();
+            return;
+          }
+          if (Notification.permission === 'denied') {
+            if (showFeedback) toast('브라우저 설정에서 알림이 차단되어 있습니다. 알림을 허용해 주세요.');
+            renderGuardUI();
+            return;
+          }
+          var p = Notification.requestPermission(function () { renderGuardUI(); });
+          if (p && typeof p.then === 'function') {
+            p.then(function (res) {
+              renderGuardUI();
+              if (showFeedback) toast(res === 'granted' ? '이탈 시 무음 상단 알림이 활성화되었습니다.' : '알림이 거부되었습니다. 복귀 시 경고창으로 안내됩니다.');
+            });
+          }
+        } catch (e) { renderGuardUI(); }
+      }
+      function fireBackgroundAlert(level) {
+        document.title = level === 1 ? '⚠ [1차 경고] 딴짓 감지! | ARCHI-PLAN' : '⛔ [자동 정지] 2회 이탈! | ARCHI-PLAN';
+        try {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            var title = level === 1 ? '⚠ 딴짓 1차 경고 (1/2회)' : '⛔ 2회 이탈 · 타이머 자동 일시정지';
+            var body = level === 1
+              ? '딴짓 방지 집중 모드 중 화면 이탈이 감지되었습니다. 한 번 더 이탈하면 타이머가 자동 정지됩니다.'
+              : '2회 이탈이 감지되어 타이머를 멈췄습니다. 딴짓 시간은 기록에서 제외됩니다.';
+            var n = new Notification(title, {
+              body: body,
+              tag: 'archi-guard-alert',
+              renotify: true,
+              requireInteraction: true,
+              silent: true
+            });
+            n.onclick = function () { try { window.focus(); } catch (e) {} };
+          }
+        } catch (e) {}
+      }
+
+      function getElapsedMs() {
+        var t = state.activeTimer;
+        if (t.status === 'idle') return 0;
+        if (t.status === 'paused') return t.accumulatedMs;
+        return t.accumulatedMs + (t.lastResumedAt ? Math.max(0, Date.now() - t.lastResumedAt) : 0);
+      }
+      function renderGuardUI() {
+        var t = state.activeTimer;
+        document.querySelectorAll('#sw-mode-switch .mode-btn').forEach(function (b) {
+          var isG = b.dataset.guard === '1';
+          b.classList.remove('active', 'active-guard');
+          if (t.guardMode && isG) b.classList.add('active-guard');
+          else if (!t.guardMode && !isG) b.classList.add('active');
+        });
+        var bar = $('sw-guard-bar');
+        var nrow = $('sw-notif-row');
+        if (!t.guardMode) {
+          bar.classList.add('hidden');
+          nrow.classList.add('hidden');
+          return;
+        }
+        bar.classList.remove('hidden', 'warn');
+        nrow.classList.remove('hidden');
+        if (t.leaveCount >= 2) {
+          bar.classList.add('warn');
+          bar.textContent = '2회 이탈 감지 · 타이머가 자동 일시정지되었습니다 (딴짓 시간 제외)';
+        } else if (t.leaveCount === 1) {
+          bar.classList.add('warn');
+          bar.textContent = '1차 경고 (이탈 1/2회) · 한 번 더 이탈하면 타이머가 자동 일시정지됩니다';
+        } else {
+          bar.textContent = '딴짓 방지 집중 모드 ON · 이탈 0/2회 (1회 경고 · 2회 자동 정지)';
+        }
+
+        var nStatus = $('sw-notif-status');
+        var nBtn = $('btn-notif-perm');
+        if (!('Notification' in window)) {
+          nStatus.textContent = '상단 알림 미지원 환경 · 앱 복귀 시 경고창으로 표시됩니다';
+          nBtn.classList.add('hidden');
+        } else if (Notification.permission === 'granted') {
+          nStatus.textContent = '이탈 시 무음 상단 알림 활성화됨 (소리 없음)';
+          nBtn.classList.add('hidden');
+        } else if (Notification.permission === 'denied') {
+          nStatus.textContent = '알림 차단됨 · 브라우저 설정에서 알림을 허용해 주세요';
+          nBtn.classList.add('hidden');
+        } else {
+          nStatus.textContent = '다른 앱으로 이탈해도 경고가 보이려면 알림을 허용하세요';
+          nBtn.classList.remove('hidden');
+        }
+      }
+      function checkGuardAlert() {
+        var t = state.activeTimer;
+        if (!t.pendingAlert) return false;
+        var level = t.pendingAlert;
+        t.pendingAlert = 0;
+        saveState();
+        if (level === 1) {
+          openModal({
+            kicker: 'FOCUS GUARD · 1차 경고',
+            meta: '이탈 1 / 2회',
+            title: '딴짓(화면 이탈)이 감지되었습니다',
+            desc: '딴짓 방지 집중 모드가 켜진 상태에서 다른 앱이나 탭으로 이동했습니다.\n한 번 더 이탈하면 이탈 순간에 타이머가 자동으로 일시정지됩니다.',
+            hideCancel: true,
+            okText: '다시 집중하기',
+            danger: true
+          });
+        } else if (level >= 2) {
+          openModal({
+            kicker: 'FOCUS GUARD · 자동 정지',
+            meta: '이탈 2 / 2회',
+            title: '2회 이탈로 타이머가 자동 일시정지되었습니다',
+            desc: '화면을 벗어난 직후 타이머를 멈춰 딴짓 시간은 공부 기록에서 제외되었습니다.\n다시 공부를 시작하려면 [이어서 하기]를 눌러주세요.',
+            hideCancel: true,
+            okText: '확인',
+            danger: true
+          });
+        }
+        return true;
+      }
+      function syncTimerUI() {
+        var t = state.activeTimer;
+        var isIdle = t.status === 'idle', isPaused = t.status === 'paused', isRunning = t.status === 'running';
+        var hms = fmtHMS(getElapsedMs() / 1000);
+        $('sw-time').textContent = hms;
+        $('ft-time').textContent = hms;
+        $('fs-time').textContent = hms;
+        $('ft-subj').textContent = t.subject;
+        $('fs-subj').textContent = t.subject + (t.guardMode ? ' · 딴짓방지' : '');
+
+        $('btn-sw-start').classList.toggle('hidden', !isIdle);
+        $('btn-sw-pause').classList.toggle('hidden', isIdle);
+        $('btn-sw-stop').classList.toggle('hidden', isIdle);
+        $('btn-sw-reset').classList.toggle('hidden', isIdle);
+
+        var pauseLabel = isPaused ? '이어서 하기' : '일시정지';
+        $('btn-sw-pause').textContent = pauseLabel;
+        $('btn-ft-pause').textContent = pauseLabel;
+        $('btn-fs-pause').textContent = pauseLabel;
+
+        var modeTag = t.guardMode ? ('딴짓 방지 ON (이탈 ' + t.leaveCount + '/2)') : '화면 꺼짐/인강 유지';
+        var stText = '대기 중 · ' + (t.guardMode ? '딴짓 방지 집중 모드' : '실제 시각(Date.now) 기준 측정');
+        if (isPaused) {
+          stText = (t.guardMode && t.leaveCount >= 2 ? '2회 이탈 자동 일시정지 · ' : '일시정지됨 · ') + '시작 ' + toHM(t.firstStartedAt) + ' (' + t.subject + ')';
+        } else if (isRunning) {
+          stText = '측정 중 · ' + modeTag + ' (' + toHM(t.firstStartedAt) + ' 시작 · ' + t.subject + ')';
+        }
+        $('sw-status').textContent = stText;
+        $('fs-status').textContent = stText;
+        renderGuardUI();
+
+        if (isRunning && !swTick) swTick = setInterval(syncTimerUI, 1000);
+        if (!isRunning && swTick) { clearInterval(swTick); swTick = null; }
+      }
+      function togglePauseTimer() {
+        var t = state.activeTimer;
+        if (t.status === 'idle') return;
+        if (t.status === 'running') {
+          t.accumulatedMs = getElapsedMs();
+          t.lastResumedAt = null;
+          t.status = 'paused';
+        } else {
+          if (t.leaveCount >= 2) t.leaveCount = 0;
+          t.lastResumedAt = Date.now();
+          t.status = 'running';
+        }
+        saveState(); syncTimerUI();
+      }
+      function stopAndRecordTimer() {
+        var t = state.activeTimer;
+        if (t.status === 'idle') return;
+        var ms = getElapsedMs(), endMs = Date.now(), startMs = t.firstStartedAt || (endMs - ms);
+        var sec = Math.max(1, Math.round(ms / 1000));
+        var dateStr = toISO(startMs);
+        state.studyLogs.push({
+          id: 's_' + endMs, date: dateStr, startTime: toHM(startMs), endTime: toHM(endMs),
+          durationSec: sec, subject: t.subject, note: t.memo || ''
+        });
+        var keepSubj = t.subject, keepGuard = t.guardMode;
+        state.activeTimer = defaultTimer();
+        state.activeTimer.subject = keepSubj;
+        state.activeTimer.guardMode = keepGuard;
+        $('sw-memo').value = '';
+        $('float-timer').classList.add('hidden');
+        $('fs-overlay').classList.add('hidden');
+        ui.studyDate = dateStr;
+        saveState(); syncTimerUI(); renderStudy(); renderKPIs();
+        toast(keepSubj + ' ' + fmtDur(sec) + ' 시간표에 기록됨');
+      }
+      function renderSubjects() {
+        document.querySelectorAll('.subj-btn').forEach(function (b) {
+          var act = b.dataset.subj === state.activeTimer.subject;
+          b.classList.toggle('active', act);
+          b.style.background = act ? SUBJECTS[b.dataset.subj] : '';
+        });
+      }
+      function timeMin(hm) {
+        var p = String(hm || '00:00').split(':');
+        return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0);
+      }
+      function renderStudy() {
+        $('study-date').value = ui.studyDate;
+        var logs = state.studyLogs.filter(function (l) { return l.date === ui.studyDate; });
+        var totalSec = logs.reduce(function (a, l) { return a + (l.durationSec || 0); }, 0);
+        $('study-total').textContent = totalSec > 0 ? fmtDur(totalSec) : '0분';
+
+        var bySubj = {}, slotMap = {}, hasDawn = false;
+        logs.forEach(function (l) {
+          var s = normSubj(l.subject);
+          bySubj[s] = (bySubj[s] || 0) + (l.durationSec || 0);
+          var sm = timeMin(l.startTime), em = Math.max(sm + 10, timeMin(l.endTime));
+          if (sm < 360) hasDawn = true;
+          for (var k = Math.floor(sm / 10); k < Math.ceil(em / 10); k++) slotMap[k] = s;
+        });
+
+        var keys = Object.keys(bySubj);
+        $('study-subj-badges').innerHTML = keys.length
+          ? keys.map(function (s) { return '<span style="padding:2px 7px;background:' + SUBJECTS[s] + ';color:#FBF9F4;font-weight:700;">' + esc(s) + ' ' + fmtDur(bySubj[s]) + '</span>'; }).join('')
+          : '<span class="muted">기록된 공부 시간이 없습니다.</span>';
+
+        var startH = hasDawn ? 0 : 6;
+        $('study-grid-title').textContent = '10분 단위 타임테이블 (' + pad2(startH) + '시 ~ 23시)';
+        var gHtml = '';
+        for (var h = startH; h < 24; h++) {
+          var subjs = [], tds = '';
+          for (var m = 0; m < 6; m++) {
+            var s = slotMap[h * 6 + m];
+            if (s && subjs.indexOf(s) === -1) subjs.push(s);
+            tds += '<td class="tt-cell" style="background:' + (s ? SUBJECTS[s] : 'transparent') + ';"></td>';
+          }
+          gHtml += '<tr><td class="mono" style="text-align:center;background:var(--sub);font-weight:700;">' + pad2(h) + ':00</td>' + tds + '<td style="font-size:10px;font-weight:700;">' + esc(subjs.join(', ')) + '</td></tr>';
+        }
+        $('study-grid-body').innerHTML = gHtml;
+
+        $('study-log-body').innerHTML = logs.length
+          ? logs.map(function (l) {
+            return '<tr class="lp-del-row" data-deltype="study" data-id="' + esc(l.id) + '"><td style="text-align:center;font-weight:700;color:' + SUBJECTS[normSubj(l.subject)] + ';">' + esc(normSubj(l.subject)) + '</td><td class="mono" style="text-align:center;">' + esc(l.startTime) + '~' + esc(l.endTime) + '</td><td class="mono" style="text-align:center;">' + fmtDur(l.durationSec) + '</td><td>' + esc(l.note || '-') + '</td><td style="text-align:center;"><button type="button" class="btn btn-sm del-study" data-id="' + esc(l.id) + '">삭제</button></td></tr>';
+          }).join('')
+          : '<tr><td colspan="5" class="muted" style="text-align:center;padding:12px;">기록이 없습니다.</td></tr>';
+      }
+
+      /* TAB 3: Voice Active-Recall Journal */
+      var rec = null, listening = false, baseVoice = '';
+      function initVoice() {
+        try {
+          var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) { $('voice-unsupported').classList.remove('hidden'); $('btn-voice').disabled = true; return; }
+          rec = new SR();
+          rec.lang = 'ko-KR'; rec.continuous = true; rec.interimResults = true;
+          rec.onresult = function (ev) {
+            var fin = '', inter = '';
+            for (var i = 0; i < ev.results.length; i++) {
+              if (ev.results[i].isFinal) fin += ev.results[i][0].transcript + ' ';
+              else inter += ev.results[i][0].transcript;
+            }
+            $('diary-text').value = ((baseVoice ? baseVoice + ' ' : '') + fin + inter).trim();
+          };
+          rec.onerror = function (ev) {
+            if (ev && (ev.error === 'no-speech' || ev.error === 'aborted')) return;
+            stopVoice(false);
+          };
+          rec.onend = function () {
+            if (listening) {
+              baseVoice = $('diary-text').value.trim();
+              try { rec.start(); } catch (e) { stopVoice(true); }
+            }
+          };
+        } catch (e) { $('voice-unsupported').classList.remove('hidden'); }
+      }
+      function stopVoice(autoSave) {
+        listening = false;
+        try { if (rec) rec.stop(); } catch (e) {}
+        $('btn-voice').textContent = '말로 일기 시작';
+        $('voice-status').classList.add('hidden');
+        if (autoSave && $('chk-autosave').checked && $('diary-text').value.trim()) saveDiary(true);
+      }
+      function saveDiary(auto) {
+        var txt = $('diary-text').value.trim();
+        if (!txt) { toast('일기 내용을 입력하세요.'); return; }
+        var today = toISO();
+        if (!state.wellness[today]) state.wellness[today] = { cond: 0, focus: 0 };
+        state.wellness[today].cond = COND_SCORE[ui.diaryCond] || 3;
+        if (ui.editDiaryId) {
+          var d = state.diaries.find(function (x) { return x.id === ui.editDiaryId; });
+          if (d) { d.content = txt; d.condition = ui.diaryCond; }
+          ui.editDiaryId = null;
+        } else {
+          state.diaries.unshift({ id: 'd_' + Date.now(), date: today, time: toHM(Date.now()), condition: ui.diaryCond, content: txt });
+        }
+        saveState();
+        $('diary-text').value = ''; $('diary-edit-info').textContent = '';
+        renderDiaries(); renderCharts();
+        toast(auto ? '음성 일기가 자동 저장되었습니다.' : '일기가 저장되었습니다.');
+      }
+      function renderDiaries() {
+        $('diary-count').textContent = state.diaries.length + '편';
+        document.querySelectorAll('.cond-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.cond === ui.diaryCond); });
+        var q = ($('diary-search').value || '').trim().toLowerCase();
+        var list = state.diaries.filter(function (d) {
+          return !q || d.content.toLowerCase().indexOf(q) !== -1 || d.date.indexOf(q) !== -1 || d.condition.toLowerCase().indexOf(q) !== -1;
+        });
+        $('diary-list').innerHTML = list.length
+          ? list.map(function (d) {
+            return '<div class="sub-box stack diary-card lp-del-row" data-deltype="diary" data-id="' + esc(d.id) + '" style="gap:5px;cursor:pointer;"><div class="between"><span class="mono green" style="font-size:11px;font-weight:800;">' + esc(d.date + ' ' + d.time + ' · ' + d.condition) + '</span><button type="button" class="btn btn-sm del-diary" data-id="' + esc(d.id) + '">삭제</button></div><div style="font-size:12px;white-space:pre-wrap;">' + esc(d.content) + '</div></div>';
+          }).join('')
+          : '<div class="muted" style="text-align:center;padding:16px;">저장된 일기가 없습니다.</div>';
+      }
+
+      /* TAB 4: Memos */
+      function renderMemos() {
+        $('memo-list').innerHTML = state.policyMemos.length
+          ? state.policyMemos.map(function (m) {
+            return '<div class="between lp-del-row" data-deltype="memo" data-id="' + esc(m.id) + '" style="padding:7px 9px;background:var(--surface);border:1px solid var(--border);"><span style="font-size:12px;"><strong class="mono green" style="margin-right:6px;">' + esc(m.date) + '</strong>' + esc(m.text) + '</span><button type="button" class="btn btn-sm del-memo" data-id="' + esc(m.id) + '">삭제</button></div>';
+          }).join('')
+          : '<div class="muted">저장된 입시 메모가 없습니다.</div>';
+      }
+
+      /* TAB 5: Local AI Briefing Assistant */
+      function appendChat(role, text) {
+        var box = $('chat-log');
+        var div = document.createElement('div');
+        div.className = 'chat-msg ' + role;
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+      function generateReply(query) {
+        var q = String(query || '').trim();
+        var today = toISO(), dday = getDday();
+        var hCount = state.habits.length;
+        var doneToday = state.habits.filter(function (h) { return !!state.habitChecks[h.id + '|' + today]; }).length;
+        var todayLogs = state.studyLogs.filter(function (l) { return l.date === today; });
+        var todaySec = todayLogs.reduce(function (a, l) { return a + (l.durationSec || 0); }, 0);
+
+        if (q.indexOf('공부') !== -1 || q.indexOf('시간') !== -1 || q.indexOf('과목') !== -1) {
+          var byS = {}, tot = 0;
+          state.studyLogs.forEach(function (l) { var s = normSubj(l.subject); byS[s] = (byS[s] || 0) + (l.durationSec || 0); tot += (l.durationSec || 0); });
+          var lines = ['[공부 시간 분석 · 누적 총 ' + (tot ? fmtDur(tot) : '0분') + ' / 오늘 ' + (todaySec ? fmtDur(todaySec) : '0분') + ']'];
+          Object.keys(SUBJECTS).forEach(function (s) {
+            var sec = byS[s] || 0, p = tot ? Math.round((sec / tot) * 100) : 0;
+            lines.push('- ' + s + ': ' + (sec ? fmtDur(sec) : '0분') + ' (' + p + '%)');
+          });
+          lines.push('권고: 2028 통합형 수능은 통합사회·통합과학이 모두 필수이므로 주요 과목과 탐구 밸런스를 주간 단위로 점검하세요.');
+          return lines.join('\n');
+        }
+        if (q.indexOf('취약') !== -1 || q.indexOf('규율') !== -1 || q.indexOf('습관') !== -1) {
+          var totalDays = new Date(ui.year, ui.month, 0).getDate();
+          var ranked = state.habits.map(function (h) {
+            var c = 0;
+            for (var d = 1; d <= totalDays; d++) if (state.habitChecks[chkKey(h.id, ui.year, ui.month, d)]) c++;
+            return { name: h.name, c: c };
+          }).sort(function (a, b) { return a.c - b.c; });
+          var weak = ranked.slice(0, 2).map(function (x) { return x.name + '(' + x.c + '회)'; }).join(', ');
+          return '[규율 취약점 진단 · ' + ui.year + '.' + pad2(ui.month) + ']\n' +
+            '- 오늘 달성: ' + doneToday + ' / ' + hCount + '개\n' +
+            '- 이달 보완이 필요한 규율: ' + (weak || '데이터 없음') + '\n' +
+            '권고: 가장 달성률이 낮은 규율 1개를 기상 직후나 등교 직후에 고정 배치해 마찰을 줄여보세요.';
+        }
+        if (q.indexOf('정시') !== -1 || q.indexOf('입시') !== -1 || q.indexOf('연세') !== -1 || q.indexOf('고려') !== -1 || q.indexOf('강원') !== -1) {
+          return '[2028 KAAB 건축학과 정시 전략 요약 · D-' + dday + ']\n' +
+            '1. 연세대 건축공학과: 수능 900 + 학생부 서류 100 신설 -> 미적분II·기하·과학 진로선택 이수 및 세특 관리 필수.\n' +
+            '2. 고려대 건축학과: 일반(수능 100) 및 교과우수(수능 80 + 교과 20, 현역전용) 병행 대비.\n' +
+            '3. 강원대(춘천) 건축학과: 수능 100% 기준 안정권 확보 + 5등급제 내신 관리.\n' +
+            '4. 통합사회·통합과학 각 25문항 40분 시간 안배 훈련을 모의고사마다 점검하세요.';
+        }
+        var ms = getMonthStats(ui.year, ui.month);
+        return '[오늘 종합 브리핑 · ' + today + ' / 2028 수능 D-' + dday + ']\n' +
+          '- 오늘 규율: ' + doneToday + ' / ' + hCount + '개 완료 (이달 평균 ' + ms.monthAvg + '%, Perfect Days ' + ms.perfectDays + '일)\n' +
+          '- 오늘 공부: ' + (todaySec ? fmtDur(todaySec) : '0분') + ' (' + todayLogs.length + '세션)\n' +
+          '- 누적 음성 일기: ' + state.diaries.length + '편\n' +
+          '권고: 취침 전 남은 규율을 마무리하고 일기 탭에서 오늘 배운 핵심 개념을 말로 복습해 장기 기억으로 정리하세요.';
+      }
+
+      /* Confirm Delete Helper */
+      function confirmDeleteItem(type, id) {
+        var title = type === 'study' ? '이 공부 기록을 삭제할까요?' : (type === 'diary' ? '이 일기를 삭제할까요?' : '이 입시 메모를 삭제할까요?');
+        openModal({
+          kicker: 'DELETE', title: title, desc: '삭제 후 즉시 반영됩니다.',
+          danger: true, okText: '삭제',
+          onOk: function () {
+            if (type === 'study') {
+              state.studyLogs = state.studyLogs.filter(function (x) { return x.id !== id; });
+              saveState(); renderStudy(); renderKPIs();
+            } else if (type === 'diary') {
+              state.diaries = state.diaries.filter(function (x) { return x.id !== id; });
+              saveState(); renderDiaries();
+            } else if (type === 'memo') {
+              state.policyMemos = state.policyMemos.filter(function (x) { return x.id !== id; });
+              saveState(); renderMemos();
+            }
+            closeModal(); toast('삭제되었습니다.');
+          }
+        });
+      }
+
+      /* Bind All Events */
+      function bindEvents() {
+        window.addEventListener('resize', updateDeviceBadge);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !$('app-modal').classList.contains('hidden')) closeModal();
+        });
+
+        /* Navigation */
+        document.querySelectorAll('.nav-btn, .bnav-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var tab = b.dataset.tab;
+            document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.toggle('hidden', p.id !== 'tab-' + tab); });
+            document.querySelectorAll('.nav-btn, .bnav-btn').forEach(function (x) { x.classList.toggle('active', x.dataset.tab === tab); });
+          });
+        });
+
+        /* Header & Modal */
+        $('btn-quote').addEventListener('click', showQuoteModal);
+        $('btn-theme').addEventListener('click', function () {
+          var isDark = document.body.classList.toggle('dark');
+          setLS(THEME_KEY, isDark ? 'dark' : 'light');
+        });
+        $('modal-cancel').addEventListener('click', function () { if (modalCancelFn) modalCancelFn(); else closeModal(); });
+        $('modal-ok').addEventListener('click', function () { if (modalOkFn) modalOkFn(); });
+        $('app-modal').addEventListener('click', function (e) { if (e.target === $('app-modal')) closeModal(); });
+
+        /* Tab 1: Habits */
+        $('btn-prev-month').addEventListener('click', function () {
+          ui.month--; if (ui.month < 1) { ui.month = 12; ui.year--; }
+          renderHabits();
+        });
+        $('btn-next-month').addEventListener('click', function () {
+          ui.month++; if (ui.month > 12) { ui.month = 1; ui.year++; }
+          renderHabits();
+        });
+        $('week-bar').addEventListener('click', function (e) {
+          var b = e.target.closest('.week-btn');
+          if (b) { ui.week = b.dataset.week; renderHabits(); }
+        });
+        $('habit-tbody').addEventListener('click', function (e) {
+          var c = e.target.closest('.chk-btn');
+          if (!c) return;
+          var k = chkKey(c.dataset.hid, ui.year, ui.month, Number(c.dataset.day));
+          if (state.habitChecks[k]) delete state.habitChecks[k]; else state.habitChecks[k] = true;
+          saveState(); renderHabits();
+        });
+        $('habit-tbody').addEventListener('contextmenu', function (e) {
+          if (e.target.closest('td.habit-name-cell')) e.preventDefault();
+        });
+        $('habit-tbody').addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          var cell = e.target.closest('td.habit-name-cell');
+          if (!cell) return;
+          clearDragTimers();
+          drag.on = true; drag.pid = e.pointerId; drag.hid = cell.dataset.hid;
+          drag.row = cell.closest('tr.h-row'); drag.sx = e.clientX; drag.sy = e.clientY;
+          drag.phase = 0; drag.moved = false;
+          window.addEventListener('pointermove', onHabitPointerMove, { passive: false });
+          window.addEventListener('pointerup', onHabitPointerUp);
+          drag.t1 = setTimeout(function () {
+            if (!drag.on) return;
+            drag.phase = 1;
+            if (drag.row) drag.row.classList.add('row-del');
+            var bn = $('habit-drag-banner');
+            bn.textContent = '지금 떼면 삭제 · 계속 누르면 위치 이동';
+            bn.className = 'drag-banner del';
+          }, 300);
+          drag.t2 = setTimeout(function () {
+            if (!drag.on) return;
+            drag.phase = 2;
+            if (drag.row) { drag.row.classList.remove('row-del'); drag.row.classList.add('row-drag'); }
+            var bn = $('habit-drag-banner');
+            bn.textContent = '위치 이동 모드: 위아래로 드래그하세요';
+            bn.className = 'drag-banner';
+          }, 650);
+        });
+        $('form-habit').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var v = $('input-habit').value.trim();
+          if (!v) return;
+          state.habits.push({ id: 'h_' + Date.now(), name: v });
+          $('input-habit').value = '';
+          saveState(); renderHabits(); toast('새 규율이 추가되었습니다.');
+        });
+
+        /* Wellness Selectors */
+        $('wellness-cond-btns').addEventListener('click', function (e) {
+          var b = e.target.closest('.score-btn');
+          if (!b) return;
+          var today = toISO();
+          if (!state.wellness[today]) state.wellness[today] = { cond: 0, focus: 0 };
+          state.wellness[today].cond = Number(b.dataset.val);
+          saveState(); renderCharts();
+        });
+        $('wellness-focus-btns').addEventListener('click', function (e) {
+          var b = e.target.closest('.score-btn');
+          if (!b) return;
+          var today = toISO();
+          if (!state.wellness[today]) state.wellness[today] = { cond: 0, focus: 0 };
+          state.wellness[today].focus = Number(b.dataset.val);
+          saveState(); renderCharts();
+        });
+
+        /* Backup & Restore */
+        $('btn-backup').addEventListener('click', function () {
+          var js = JSON.stringify(state);
+          var copied = false;
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = js; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+            document.body.appendChild(ta); ta.select(); copied = document.execCommand('copy'); document.body.removeChild(ta);
+          } catch (e) {}
+          if (copied) toast('백업 JSON이 클립보드에 복사되었습니다.');
+          else openModal({ kicker: 'BACKUP', title: '백업 JSON 복사', mode: 'textarea', val: js, ro: true, hideCancel: true, okText: '닫기' });
+        });
+        $('btn-restore').addEventListener('click', function () {
+          openModal({
+            kicker: 'RESTORE', title: '백업 JSON 복원', desc: '복사해 둔 백업 JSON을 붙여넣으세요.',
+            mode: 'textarea', okText: '복원 적용',
+            onOk: function () {
+              try {
+                state = sanitize(JSON.parse($('modal-textarea').value.trim()));
+                saveState(); renderHabits(); renderSubjects(); syncTimerUI(); renderStudy(); renderDiaries(); renderMemos();
+                closeModal(); toast('모든 데이터가 복원되었습니다.');
+              } catch (e) { toast('올바른 JSON 형식이 아닙니다.'); }
+            }
+          });
+        });
+
+        /* Tab 2: Study Timer, Silent Guard Switch & Timetable */
+        $('sw-mode-switch').addEventListener('click', function (e) {
+          var b = e.target.closest('.mode-btn');
+          if (!b) return;
+          state.activeTimer.guardMode = b.dataset.guard === '1';
+          if (state.activeTimer.guardMode) {
+            requestNotifPermission(false);
+          } else {
+            state.activeTimer.leaveCount = 0;
+            state.activeTimer.pendingAlert = 0;
+            document.title = ORIG_TITLE;
+          }
+          saveState(); syncTimerUI();
+          toast(state.activeTimer.guardMode ? '딴짓 방지 집중 모드 ON (무음 알림 · 2회 정지)' : '인강·화면끄기 허용 모드 ON');
+        });
+        $('btn-notif-perm').addEventListener('click', function () {
+          requestNotifPermission(true);
+        });
+        $('sw-subjects').addEventListener('click', function (e) {
+          var b = e.target.closest('.subj-btn');
+          if (!b) return;
+          state.activeTimer.subject = normSubj(b.dataset.subj);
+          saveState(); renderSubjects(); syncTimerUI();
+        });
+        $('sw-memo').addEventListener('input', function (e) {
+          state.activeTimer.memo = e.target.value;
+          saveState();
+        });
+        $('btn-sw-start').addEventListener('click', function () {
+          var ts = Date.now();
+          if (state.activeTimer.guardMode) {
+            requestNotifPermission(false);
+          }
+          state.activeTimer.status = 'running';
+          state.activeTimer.firstStartedAt = ts;
+          state.activeTimer.lastResumedAt = ts;
+          state.activeTimer.accumulatedMs = 0;
+          state.activeTimer.leaveCount = 0;
+          state.activeTimer.pendingAlert = 0;
+          saveState(); syncTimerUI();
+        });
+        $('btn-sw-pause').addEventListener('click', togglePauseTimer);
+        $('btn-ft-pause').addEventListener('click', togglePauseTimer);
+        $('btn-fs-pause').addEventListener('click', togglePauseTimer);
+        $('btn-sw-stop').addEventListener('click', stopAndRecordTimer);
+        $('btn-ft-stop').addEventListener('click', stopAndRecordTimer);
+        $('btn-fs-stop').addEventListener('click', stopAndRecordTimer);
+        $('btn-sw-reset').addEventListener('click', function () {
+          var keepSubj = state.activeTimer.subject, keepGuard = state.activeTimer.guardMode;
+          state.activeTimer = defaultTimer();
+          state.activeTimer.subject = keepSubj;
+          state.activeTimer.guardMode = keepGuard;
+          saveState(); syncTimerUI(); toast('타이머가 초기화되었습니다.');
+        });
+        $('btn-sw-float').addEventListener('click', function () { $('float-timer').classList.toggle('hidden'); });
+        $('btn-ft-close').addEventListener('click', function () { $('float-timer').classList.add('hidden'); });
+        $('btn-sw-fs').addEventListener('click', function () {
+          $('fs-overlay').classList.remove('hidden');
+          try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); } catch (e) {}
+        });
+        $('btn-fs-exit').addEventListener('click', function () {
+          $('fs-overlay').classList.add('hidden');
+          try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+        });
+
+        $('btn-prev-day').addEventListener('click', function () { ui.studyDate = shiftISO(ui.studyDate, -1); renderStudy(); });
+        $('btn-next-day').addEventListener('click', function () { ui.studyDate = shiftISO(ui.studyDate, 1); renderStudy(); });
+        $('btn-today-day').addEventListener('click', function () { ui.studyDate = toISO(); renderStudy(); });
+        $('study-date').addEventListener('change', function (e) { ui.studyDate = e.target.value || toISO(); renderStudy(); });
+        $('study-log-body').addEventListener('click', function (e) {
+          var b = e.target.closest('.del-study');
+          if (b) confirmDeleteItem('study', b.dataset.id);
+        });
+
+        /* Background Real-Clock Sync + Silent Anti-Distraction Focus Guard */
+        document.addEventListener('visibilitychange', function () {
+          var t = state.activeTimer;
+          if (document.hidden) {
+            if (t.status === 'running' && t.guardMode) {
+              t.leaveCount = (t.leaveCount || 0) + 1;
+              if (t.leaveCount === 1) {
+                t.pendingAlert = 1;
+                fireBackgroundAlert(1);
+              } else {
+                t.accumulatedMs = getElapsedMs();
+                t.lastResumedAt = null;
+                t.status = 'paused';
+                t.pendingAlert = 2;
+                fireBackgroundAlert(2);
+              }
+              saveState();
+            }
+          } else {
+            document.title = ORIG_TITLE;
+            syncTimerUI();
+            checkGuardAlert();
+          }
+        });
+        window.addEventListener('focus', function () {
+          document.title = ORIG_TITLE;
+          syncTimerUI();
+          checkGuardAlert();
+        });
+        window.addEventListener('pageshow', function () {
+          document.title = ORIG_TITLE;
+          syncTimerUI();
+          checkGuardAlert();
+        });
+
+        /* Tab 3: Diary */
+        $('diary-conds').addEventListener('click', function (e) {
+          var b = e.target.closest('.cond-btn');
+          if (b) { ui.diaryCond = b.dataset.cond; renderDiaries(); }
+        });
+        $('btn-voice').addEventListener('click', function () {
+          if (!rec) return;
+          if (listening) stopVoice(true);
+          else {
+            try {
+              baseVoice = $('diary-text').value.trim();
+              listening = true; rec.start();
+              $('btn-voice').textContent = '녹음 멈춤';
+              $('voice-status').classList.remove('hidden');
+            } catch (e) { listening = false; }
+          }
+        });
+        $('btn-diary-save').addEventListener('click', function () { saveDiary(false); });
+        $('btn-diary-new').addEventListener('click', function () { ui.editDiaryId = null; $('diary-text').value = ''; $('diary-edit-info').textContent = ''; });
+        $('diary-search').addEventListener('input', renderDiaries);
+        $('diary-list').addEventListener('click', function (e) {
+          var dl = e.target.closest('.del-diary');
+          if (dl) { e.stopPropagation(); confirmDeleteItem('diary', dl.dataset.id); return; }
+          var card = e.target.closest('.diary-card');
+          if (card) {
+            var d = state.diaries.find(function (x) { return x.id === card.dataset.id; });
+            if (d) {
+              ui.editDiaryId = d.id; ui.diaryCond = d.condition || '좋음';
+              $('diary-text').value = d.content;
+              $('diary-edit-info').textContent = '수정 중 (' + d.date + ')';
+              renderDiaries();
+            }
+          }
+        });
+
+        /* 0.3s Long-Press Delete for Study Logs, Diaries, and Memos */
+        var lpTimer = null;
+        document.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('button')) return;
+          var row = e.target.closest('.lp-del-row');
+          if (!row) return;
+          if (lpTimer) clearTimeout(lpTimer);
+          lpTimer = setTimeout(function () {
+            lpTimer = null;
+            confirmDeleteItem(row.dataset.deltype, row.dataset.id);
+          }, 350);
+        });
+        document.addEventListener('pointerup', function () { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } });
+        document.addEventListener('pointermove', function () { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } });
+
+        /* Tab 4: Memos */
+        $('form-memo').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var v = $('input-memo').value.trim();
+          if (!v) return;
+          state.policyMemos.unshift({ id: 'm_' + Date.now(), date: toISO(), text: v });
+          $('input-memo').value = '';
+          saveState(); renderMemos(); toast('입시 메모가 추가되었습니다.');
+        });
+        $('memo-list').addEventListener('click', function (e) {
+          var b = e.target.closest('.del-memo');
+          if (b) confirmDeleteItem('memo', b.dataset.id);
+        });
+
+        /* Tab 5: Assistant */
+        $('quick-brief-btns').addEventListener('click', function (e) {
+          var b = e.target.closest('.quick-btn');
+          if (!b) return;
+          document.querySelectorAll('.quick-btn').forEach(function (x) { x.classList.toggle('btn-primary', x === b); });
+          appendChat('user', b.dataset.q);
+          appendChat('bot', generateReply(b.dataset.q));
+        });
+        $('form-chat').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var v = $('input-chat').value.trim();
+          if (!v) return;
+          $('input-chat').value = '';
+          appendChat('user', v);
+          appendChat('bot', generateReply(v));
+        });
+      }
+
+      /* Init */
+      document.addEventListener('DOMContentLoaded', function () {
+        initStandaloneApp();
+        if (getLS(THEME_KEY) === 'dark') document.body.classList.add('dark');
+        updateDeviceBadge();
+        loadState();
+        $('sw-memo').value = state.activeTimer.memo || '';
+        var dday = getDday();
+        $('dday-val').textContent = dday > 0 ? 'D-' + dday : (dday === 0 ? 'D-DAY' : 'D+' + Math.abs(dday));
+        initVoice();
+        bindEvents();
+        renderHabits();
+        renderSubjects();
+        syncTimerUI();
+        renderStudy();
+        renderDiaries();
+        renderMemos();
+        appendChat('bot', generateReply('오늘 종합 브리핑'));
+        if (!checkGuardAlert()) showQuoteModal();
+      });
+    })();
+  </script>
+</body>
+</html>
